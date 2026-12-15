@@ -1,0 +1,2322 @@
+<!-- ... existing code ... -->
+    .mega-service-code {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--verde-broto);
+    }
+
+    .mega-service-item:nth-child(even) .mega-service-code {
+      color: var(--ambar-maquinario);
+    }
+
+    .mega-service-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--verde-eucalipto);
+      line-height: 1.25;
+      margin-bottom: 0.28rem;
+    }
+<!-- ... existing code ... -->
+    .mobile-toggle {
+      display: none;
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      color: var(--verde-eucalipto);
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       CONTROLE DE VISUALIZAÇÃO (INÍCIO vs PÁGINAS DE SERVIÇO 1 A 4)
+       ========================================================================= */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active-view {
+      display: block;
+      animation: viewFadeIn 0.25s ease;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       NÍVEL 1 — HERO & DIRECIONAMENTO RÁPIDO
+       ========================================================================= */
+    .pillar-card {
+      background: var(--branco-puro);
+      border: 1px solid var(--borda-suave);
+      border-radius: var(--raio);
+      padding: 1.6rem;
+      box-shadow: var(--sombra-card);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--verde-broto), var(--ambar-maquinario));
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--sombra-hover);
+      border-color: var(--verde-broto);
+    }
+
+    .pillar-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .pillar-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(64, 145, 108, 0.16), rgba(224, 122, 22, 0.16));
+      color: var(--verde-eucalipto);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .pillar-sla-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--verde-eucalipto);
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.2rem;
+      color: var(--verde-eucalipto);
+      margin-bottom: 0.6rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.93rem;
+      color: var(--terra-cerrado);
+      margin-bottom: 1.25rem;
+    }
+
+    .pillar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--borda-suave);
+    }
+
+    .pillar-link {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ambar-maquinario);
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      cursor: pointer;
+    }
+
+    .pillar-link:hover {
+      color: var(--verde-eucalipto);
+    }
+
+    /* =========================================================================
+       NÍVEL 2.2 — SOBRE & SSMA
+       ========================================================================= */
+    .mv-grid {
+<!-- ... existing code ... -->
+    .blog-ref {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--verde-broto);
+      border-top: 1px dashed var(--borda-suave);
+      padding-top: 0.7rem;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       PÁGINAS DEDICADAS DE SERVIÇO (1 A 4)
+       ========================================================================= */
+    .dedicated-hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(244, 140, 6, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(82, 183, 136, 0.22) 0%, transparent 45%),
+        linear-gradient(135deg, var(--verde-eucalipto-dark) 0%, var(--verde-eucalipto) 58%, #235842 100%);
+      color: var(--branco-puro);
+      padding: 3rem 0 3.5rem;
+      border-bottom: 4px solid var(--ambar-vibrante);
+    }
+
+    .breadcrumb-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .breadcrumb-trail {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      color: #CFE0D6;
+    }
+
+    .breadcrumb-trail button {
+      background: none;
+      border: none;
+      color: #FFD166;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.84rem;
+    }
+
+    .breadcrumb-trail button:hover {
+      color: var(--branco-puro);
+      text-decoration: underline;
+    }
+
+    .dedicated-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .dedicated-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.14;
+      color: var(--branco-puro);
+      margin-bottom: 1rem;
+    }
+
+    .dedicated-overview {
+      font-size: 1rem;
+      color: #E2ECE6;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 4px solid var(--ambar-vibrante);
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dedicated-side-card {
+      background: var(--branco-puro);
+      color: var(--terra-cerrado);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
+      border-top: 5px solid var(--ambar-maquinario);
+    }
+
+    .dedicated-side-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--verde-broto);
+      margin-bottom: 0.85rem;
+    }
+
+    .dedicated-quick-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .dedicated-quick-list li {
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.86rem;
+    }
+
+    .dedicated-quick-list strong {
+      color: var(--verde-eucalipto);
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.15rem;
+    }
+
+    .scope-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1.3rem;
+      margin-bottom: 2rem;
+    }
+
+    .scope-detail-card {
+      background: var(--branco-puro);
+      border: 1px solid var(--borda-suave);
+      border-top: 4px solid var(--verde-broto);
+      border-radius: var(--raio);
+      padding: 1.45rem;
+      box-shadow: var(--sombra-card);
+    }
+
+    .scope-detail-card:nth-child(even) {
+      border-top-color: var(--ambar-maquinario);
+    }
+
+    .scope-detail-card h3 {
+      font-size: 1.1rem;
+      color: var(--verde-eucalipto);
+      margin-bottom: 0.65rem;
+    }
+
+    .scope-detail-card ul {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.91rem;
+      color: var(--terra-cerrado);
+    }
+
+    .scope-detail-card li::before {
+      content: "• ";
+      color: var(--ambar-maquinario);
+      font-weight: 800;
+    }
+
+    .params-table-wrap {
+      overflow-x: auto;
+      background: var(--branco-puro);
+      border: 1px solid var(--borda-suave);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra-card);
+      margin-bottom: 1.75rem;
+    }
+
+    table.params-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    table.params-table th {
+      width: 28%;
+      text-align: left;
+      vertical-align: top;
+      padding: 1rem 1.2rem;
+      background: var(--areia-celulose);
+      color: var(--verde-eucalipto);
+      font-size: 0.88rem;
+      font-weight: 800;
+      border-bottom: 1px solid var(--borda-suave);
+      border-right: 1px solid var(--borda-suave);
+    }
+
+    table.params-table td {
+      padding: 1rem 1.25rem;
+      font-size: 0.92rem;
+      color: var(--terra-cerrado);
+      border-bottom: 1px solid var(--borda-suave);
+      vertical-align: top;
+    }
+
+    table.params-table tr:last-child th,
+    table.params-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .service-cta-box {
+      background: linear-gradient(120deg, rgba(27, 67, 50, 0.06), rgba(224, 122, 22, 0.1));
+      border: 1px solid rgba(224, 122, 22, 0.3);
+      border-radius: 14px;
+      padding: 1.25rem 1.45rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .service-cta-text {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--terra-cerrado);
+      max-width: 72ch;
+    }
+
+    .service-cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    /* SEÇÃO 5 — Identidade Visual e Paleta Oficial */
+    .palette-table-wrap {
+      overflow-x: auto;
+      background: var(--branco-puro);
+      border-radius: var(--raio);
+      border: 1px solid var(--borda-suave);
+      box-shadow: var(--sombra-card);
+      margin-bottom: 1.75rem;
+    }
+
+    table.palette-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      text-align: left;
+    }
+
+    table.palette-table th {
+      background: var(--verde-eucalipto);
+      color: var(--branco-puro);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.95rem 1rem;
+    }
+
+    table.palette-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--borda-suave);
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    .swatch-chip {
+      width: 38px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      display: inline-block;
+    }
+
+    .hex-code {
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--areia-celulose);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      color: var(--verde-eucalipto);
+    }
+
+    .guidelines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .guideline-card {
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+
+    .guideline-card h4 {
+      font-size: 1rem;
+      color: var(--verde-eucalipto);
+      margin-bottom: 0.45rem;
+    }
+
+    .guideline-card p {
+      font-size: 0.89rem;
+      color: var(--terra-cerrado);
+    }
+
+    /* NÍVEL 4.2 — Páginas Legais (LGPD e Termos de Uso) */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .legal-box {
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .legal-box h3 {
+      font-size: 1.12rem;
+      color: var(--verde-eucalipto);
+      margin-bottom: 0.55rem;
+    }
+
+    .legal-box p {
+      font-size: 0.9rem;
+      color: var(--terra-cerrado);
+    }
+
+    footer.site-footer {
+      background: var(--terra-cerrado);
+<!-- ... existing code ... -->
+      <nav class="desktop-nav" id="desktopNav" aria-label="Menu Principal">
+        <a href="#inicio" id="nav-link-inicio" class="active" onclick="goToHomeSection(event, '#inicio')">Início</a>
+
+        <!-- DROPDOWN INTERATIVO DE SERVIÇOS -->
+        <div class="nav-dropdown" id="servicesDropdown">
+          <button
+            type="button"
+            class="nav-dropdown-trigger"
+            id="servicesTrigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            onclick="toggleServicesDropdown(event)"
+          >
+            <span>Serviços</span>
+            <span class="chevron-icon">▾</span>
+          </button>
+
+          <div class="services-mega-menu" id="servicesMegaMenu" role="menu" aria-label="Submenu de Serviços BioVerde Florestal">
+            <div class="mega-header">
+              <span class="mega-header-title">Portfólio Operacional — 4 Frentes Integradas</span>
+              <span class="mega-header-badge">Unidade Suzano • Ribas do Rio Pardo – MS</span>
+            </div>
+
+            <div class="mega-grid">
+              <!-- Serviço 1 -->
+              <a
+                href="#servico-1"
+                class="mega-service-item"
+                id="menu-item-s1"
+                role="menuitem"
+                onclick="handleServiceLink(event, 'servico1')"
+              >
+                <div class="mega-service-icon">🌱</div>
+                <div class="mega-service-body">
+                  <div class="mega-service-top">
+                    <span class="mega-service-code">Serviço 1</span>
+                  </div>
+                  <div class="mega-service-title">Silvicultura de Precisão</div>
+                  <div class="mega-service-desc">
+                    Preparo de solo, plantio mecanizado, adubação e controle de formigas/plantas daninhas.
+                  </div>
+                  <span class="mega-service-sla">Mobilização: 10 a 20 dias úteis</span>
+                </div>
+              </a>
+
+              <!-- Serviço 2 -->
+              <a
+                href="#servico-2"
+                class="mega-service-item"
+                id="menu-item-s2"
+                role="menuitem"
+                onclick="handleServiceLink(event, 'servico2')"
+              >
+                <div class="mega-service-icon">🚛</div>
+                <div class="mega-service-body">
+                  <div class="mega-service-top">
+                    <span class="mega-service-code">Serviço 2</span>
+                  </div>
+                  <div class="mega-service-title">Manutenção de Estradas Florestais</div>
+                  <div class="mega-service-desc">
+                    Cascalhamento, patrolamento e drenagem para tritrens e hexatrens.
+                  </div>
+                  <span class="mega-service-sla">Vistoria em até 3 dias úteis</span>
+                </div>
+              </a>
+
+              <!-- Serviço 3 -->
+              <a
+                href="#servico-3"
+                class="mega-service-item"
+                id="menu-item-s3"
+                role="menuitem"
+                onclick="handleServiceLink(event, 'servico3')"
+              >
+                <div class="mega-service-icon">🚒</div>
+                <div class="mega-service-body">
+                  <div class="mega-service-top">
+                    <span class="mega-service-code">Serviço 3</span>
+                  </div>
+                  <div class="mega-service-title">Brigada Ambiental e Prevenção a Incêndios</div>
+                  <div class="mega-service-desc">
+                    Aceiros, rondas na estiagem e caminhões-pipa para APPs e talhões.
+                  </div>
+                  <span class="mega-service-sla">Prontidão: 7 a 15 dias úteis</span>
+                </div>
+              </a>
+
+              <!-- Serviço 4 -->
+              <a
+                href="#servico-4"
+                class="mega-service-item"
+                id="menu-item-s4"
+                role="menuitem"
+                onclick="handleServiceLink(event, 'servico4')"
+              >
+                <div class="mega-service-icon">🛠️</div>
+                <div class="mega-service-body">
+                  <div class="mega-service-top">
+                    <span class="mega-service-code">Serviço 4</span>
+                  </div>
+                  <div class="mega-service-title">Apoio Logístico de Pátio e Manutenção em Campo</div>
+                  <div class="mega-service-desc">
+                    Movimentação de toras, limpeza industrial e caminhões-oficina.
+                  </div>
+                  <span class="mega-service-sla">Mobilização: 5 a 15 dias úteis</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="mega-footer">
+              <a href="#servicos" class="mega-footer-link" onclick="goToHomeSection(event, '#servicos')">
+                Ver todas as frentes operacionais →
+              </a>
+              <button type="button" class="btn btn-primary btn-sm" onclick="closeServicesDropdown(); openQuoteModal();">
+                Solicitar Orçamento
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <a href="#sobre" onclick="goToHomeSection(event, '#sobre')">Sobre &amp; SSMA</a>
+        <a href="#cases" onclick="goToHomeSection(event, '#cases')">Cases</a>
+        <a href="#contato" onclick="goToHomeSection(event, '#contato')">Contato</a>
+        <a href="#blog" onclick="goToHomeSection(event, '#blog')">Blog</a>
+
+        <div class="mobile-cta-wrapper" style="display:none;">
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeMobileMenu(); openQuoteModal();">
+            Solicitar Orçamento
+          </button>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary" onclick="openQuoteModal()">Solicitar Orçamento</button>
+      </div>
+
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       VIEW 0: PÁGINA INICIAL COMPLETA
+       ========================================================================= -->
+  <div id="view-home" class="page-view active-view">
+    <!-- NÍVEL 1 — HERO & DIRECIONAMENTO RÁPIDO -->
+    <section class="hero-section" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-kicker">
+            <span class="dot"></span>
+            BIOVERDE LOGÍSTICA &amp; MANEJO FLORESTAL LTDA.
+          </div>
+          <h1 class="hero-title">
+            BioVerde Florestal — <span class="highlight-ambar">Operações Florestais</span> e Logística no Cerrado
+          </h1>
+          <p class="hero-subtitle">
+            Silvicultura de Precisão, Manutenção de Estradas Florestais, Brigada Ambiental e Apoio de Pátio para a Unidade Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS
+          </p>
+          <p class="hero-desc">
+            <strong>O que fazemos e para quem atendemos:</strong> Somos uma operadora regional de médio porte sediada no Distrito Industrial de Ribas do Rio Pardo – MS (com base avançada às margens da BR-262), especializada em silvicultura mecanizada, conservação de vias florestais, prevenção a incêndios e apoio logístico para a unidade da Suzano (Projeto Cerrado) e fazendas próprias ou parceiras na região, com cerca de 140 colaboradores diretos e frota própria monitorada por telemetria.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" onclick="openQuoteModal()">
+              Solicitar Orçamento ou Proposta Operacional
+            </button>
+            <a href="#servicos" class="btn btn-outline-light">
+              Explorar Serviços
+            </a>
+            <a href="#sobre" class="btn btn-outline-light">
+              Sobre &amp; SSMA
+            </a>
+          </div>
+
+          <div class="quick-route-box">
+            <div class="quick-route-title">Direcionamento Rápido — Orçamento ou Área Certa</div>
+            <ul class="quick-route-list">
+              <li>
+                <strong>Solicitar Orçamento ou Proposta Operacional:</strong> fale com a Diretoria Comercial e de Operações em Ribas do Rio Pardo – MS (
+                <a href="mailto:comercial@bioverdeflorestal.com.br">comercial@bioverdeflorestal.com.br</a> |
+                <a href="tel:+556732380102">(67) 3238-0102</a>).
+              </li>
+              <li>
+                <strong>Ir para a Frente Certa:</strong> acesse diretamente <a href="#servico-1" onclick="handleServiceLink(event, 'servico1')">Silvicultura de Precisão</a>, <a href="#servico-2" onclick="handleServiceLink(event, 'servico2')">Estradas Florestais</a>, <a href="#servico-3" onclick="handleServiceLink(event, 'servico3')">Brigada Ambiental</a> ou <a href="#servico-4" onclick="handleServiceLink(event, 'servico4')">Apoio Logístico de Pátio</a>.
+              </li>
+            </ul>
+          </div>
+        </div>
+<!-- ... existing code ... -->
+    <!-- NÍVEL 2.1 — Intenção de Compra: Serviços (Visão Geral) -->
+    <section class="page-section" id="servicos">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Serviços Operacionais</div>
+          <h2 class="section-title">Serviços — Quatro Frentes Integradas</h2>
+          <p class="section-lead">
+            Quatro frentes integradas para sustentar o ciclo florestal e o escoamento de madeira na região da Suzano:
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Card Serviço 1 -->
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-top-row">
+                <div class="pillar-icon">🌱</div>
+                <span class="pillar-sla-badge">Mobilização: 10–20 dias úteis</span>
+              </div>
+              <h3>Silvicultura de Precisão</h3>
+              <p>
+                Preparo de solo, plantio mecanizado de eucalipto, adubação de cobertura e controle integrado de formigas cortadeiras e plantas daninhas.
+              </p>
+            </div>
+            <div class="pillar-actions">
+              <a href="#servico-1" class="pillar-link" onclick="handleServiceLink(event, 'servico1')">
+                <span>Conhecer Silvicultura de Precisão</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card Serviço 2 -->
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-top-row">
+                <div class="pillar-icon">🚛</div>
+                <span class="pillar-sla-badge">Vistoria: até 3 dias úteis</span>
+              </div>
+              <h3>Manutenção de Estradas Florestais</h3>
+              <p>
+                Cascalhamento, patrolamento e drenagem das vias internas para tráfego contínuo de caminhões tritrens e hexatrens, inclusive na chuva.
+              </p>
+            </div>
+            <div class="pillar-actions">
+              <a href="#servico-2" class="pillar-link" onclick="handleServiceLink(event, 'servico2')">
+                <span>Conhecer Estradas Florestais</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card Serviço 3 -->
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-top-row">
+                <div class="pillar-icon">🚒</div>
+                <span class="pillar-sla-badge">Prontidão: 7–15 dias úteis</span>
+              </div>
+              <h3>Brigada Ambiental e Prevenção a Incêndios</h3>
+              <p>
+                Monitoramento de aceiros, rondas preventivas na estiagem e caminhões-pipa prontos para resposta rápida em APPs e talhões.
+              </p>
+            </div>
+            <div class="pillar-actions">
+              <a href="#servico-3" class="pillar-link" onclick="handleServiceLink(event, 'servico3')">
+                <span>Conhecer Brigada Ambiental</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card Serviço 4 -->
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-top-row">
+                <div class="pillar-icon">🛠️</div>
+                <span class="pillar-sla-badge">Mobilização: 5–15 dias úteis</span>
+              </div>
+              <h3>Apoio Logístico de Pátio e Campo</h3>
+              <p>
+                Movimentação interna de toras, limpeza industrial de áreas de descarga e caminhões-oficina para manutenção preventiva e emergencial.
+              </p>
+            </div>
+            <div class="pillar-actions">
+              <a href="#servico-4" class="pillar-link" onclick="handleServiceLink(event, 'servico4')">
+                <span>Conhecer Apoio de Pátio e Campo</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÍVEL 2.2 — Confiança: Sobre (Missão, Visão, Valores, SSMA e Identidade) -->
+    <section class="page-section alt-bg" id="sobre">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Sobre &amp; SSMA</div>
+          <h2 class="section-title">Missão, Visão, Valores, SSMA e Identidade</h2>
+          <p class="section-lead">
+            A <strong>BioVerde Logística &amp; Manejo Florestal Ltda.</strong> (nome fantasia: <strong>BioVerde Florestal</strong>) opera sob protocolos rigorosos de SSMA alinhados à Suzano, telemetria em 100% da frota, uso de óleos hidráulicos biodegradáveis e contratação/capacitação local em Ribas do Rio Pardo (em parceria com instituições técnicas como o SENAI).
+          </p>
+        </div>
+
+        <div class="mv-grid">
+          <div class="mv-card missao">
+            <div class="mv-label">Missão</div>
+            <blockquote>
+              “Entregar soluções integradas de silvicultura de precisão, manutenção de estradas florestais e apoio operacional com segurança inegociável, eficiência logística e respeito ambiental no Cerrado sul-mato-grossense, contribuindo de forma sustentável e confiável para as operações da Suzano em Ribas do Rio Pardo e valorizando o desenvolvimento local.”
+            </blockquote>
+          </div>
+
+          <div class="mv-card visao">
+            <div class="mv-label">Visão (Até 2030)</div>
+            <blockquote>
+              “Ser reconhecida até 2030 como a principal referência regional em engenharia operacional, silvicultura mecanizada e logística florestal no Mato Grosso do Sul, destacando-se pela excelência em Saúde, Segurança e Meio Ambiente (SSMA), inovação tecnológica aplicada ao campo e parceria estratégica de longo prazo com o setor de celulose.”
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="about-ssma-banner">
+          <div>
+            <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#FFD166;">
+              Governança Operacional • Cerrado Sul-Mato-Grossense
+            </div>
+            <div style="font-size:1.15rem;font-weight:700;margin-top:0.2rem;">
+              Protocolos SSMA alinhados à Suzano • Telemetria 100% na frota • Óleos hidráulicos biodegradáveis • Parcerias técnicas (SENAI)
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openQuoteModal('Apoio Operacional / SSMA')">
+            Falar com a Operação
+          </button>
+        </div>
+
+        <h3 style="font-size:1.25rem;color:var(--verde-eucalipto);margin-bottom:1rem;">Valores Corporativos</h3>
+        <div class="values-grid">
+          <div class="value-box">
+            <div class="value-title">Segurança Inegociável (Meta Zero Acidente)</div>
+            <p class="value-desc">Preservação da vida acima de qualquer meta, com planejamento técnico e prevenção ativa.</p>
+          </div>
+          <div class="value-box">
+            <div class="value-title">Respeito Ambiental e Sustentabilidade</div>
+            <p class="value-desc">Responsabilidade no bioma Cerrado, uso de óleos biodegradáveis e proteção de solo, nascentes e APPs.</p>
+          </div>
+          <div class="value-box">
+            <div class="value-title">Excelência e Confiabilidade Operacional</div>
+            <p class="value-desc">Frota moderna, manutenção preventiva disciplinada e vias em condições contínuas de tráfego.</p>
+          </div>
+          <div class="value-box">
+            <div class="value-title">Valorização das Pessoas e Desenvolvimento Local</div>
+            <p class="value-desc">Capacitação técnica e emprego para moradores de Ribas do Rio Pardo e região.</p>
+          </div>
+          <div class="value-box">
+            <div class="value-title">Ética, Transparência e Conformidade</div>
+            <p class="value-desc">Integridade comercial e aderência total às diretrizes de governança e SSMA da Suzano.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÍVEL 2.3 — Confiança: Cases Operacionais de Referência -->
+    <section class="page-section" id="cases">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag ambar-tag">Cases Operacionais</div>
+          <h2 class="section-title">Cases Operacionais de Referência</h2>
+          <p class="section-lead">
+            Cenários operacionais estruturados para o perfil de atendimento da BioVerde Florestal na região de Ribas do Rio Pardo – MS.
+          </p>
+        </div>
+
+        <div class="cases-note">
+          <strong>Nota:</strong> Os cenários a seguir representam casos operacionais modelo estruturados para o perfil de atendimento da BioVerde Florestal na região de Ribas do Rio Pardo – MS (dados ilustrativos de referência).
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <span class="case-tag">Caso Modelo A</span>
+            <h3>Escoamento em Período Chuvoso (BR-262 / Fazendas)</h3>
+            <p>
+              Patrolamento preventivo, cascalhamento de pontos críticos e limpeza de caixas de drenagem em rotas internas, reduzindo paradas de composições tritrens e hexatrens durante chuvas intensas.
+            </p>
+          </article>
+
+          <article class="case-card">
+            <span class="case-tag">Caso Modelo B</span>
+            <h3>Prontidão de Brigada na Estiagem</h3>
+            <p>
+              Rondas programadas em aceiros e manutenção preventiva de caminhões-pipa posicionados em bases estratégicas, garantindo resposta ágil em áreas próximas a talhões e APPs.
+            </p>
+          </article>
+
+          <article class="case-card">
+            <span class="case-tag">Caso Modelo C</span>
+            <h3>Disponibilidade de Frota via Oficina Móvel</h3>
+            <p>
+              Atendimento preventivo e corretivo em campo com caminhões-oficina e telemetria 100% embarcada, reduzindo tempo de máquina parada e reforçando o controle de fadiga e velocidade.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÍVEL 2.4 — Ação Imediata: Contato e Base Operacional -->
+    <section class="page-section alt-bg" id="contato">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag ambar-tag">Contato e Base Operacional</div>
+          <h2 class="section-title">Contato e Base Operacional</h2>
+          <p class="section-lead">
+            Canais diretos de atendimento comercial, operacional, SSMA, suprimentos e RH local em Ribas do Rio Pardo – MS.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-label">Sede Operacional</div>
+            <div class="contact-value">Distrito Industrial de Ribas do Rio Pardo – MS (CEP 79180-000)</div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Base Avançada</div>
+            <div class="contact-value">Apoio operacional às margens da rodovia BR-262 — Ribas do Rio Pardo / MS</div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Atendimento Comercial e Contratos</div>
+            <div class="contact-value">
+              <a href="mailto:comercial@bioverdeflorestal.com.br">comercial@bioverdeflorestal.com.br</a><br />
+              <a href="tel:+556732380102">(67) 3238-0102</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">SSMA, Suprimentos e RH Local</div>
+            <div class="contact-value">
+              <a href="mailto:ssma@bioverdeflorestal.com.br">ssma@bioverdeflorestal.com.br</a><br />
+              <a href="mailto:rh@bioverdeflorestal.com.br">rh@bioverdeflorestal.com.br</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Horário Administrativo</div>
+            <div class="contact-value">
+              Segunda a sexta-feira, das 07h30 às 17h30 (suporte operacional de campo conforme escala/contrato)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5 — Identidade Visual e Paleta de Cores Institucional -->
+    <section class="page-section" id="identidade-visual">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Identidade Visual e Paleta de Cores</div>
+          <h2 class="section-title">Paleta Oficial e Diretrizes de Aplicação Prática</h2>
+          <p class="section-lead">
+            Paleta oficial da BioVerde Florestal, equilibrando tons florestais e terrosos com o destaque âmbar para uniformes, frota, sinalização e documentos técnicos.
+          </p>
+        </div>
+
+        <div class="palette-table-wrap">
+          <table class="palette-table">
+            <thead>
+              <tr>
+                <th>Amostra</th>
+                <th>Nome da Cor</th>
+                <th>HEX</th>
+                <th>RGB</th>
+                <th>Aplicação e Significado na Marca</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="swatch-chip" style="background:#1B4332;"></span></td>
+                <td><strong>Verde Eucalipto Profundo</strong></td>
+                <td><span class="hex-code">#1B4332</span></td>
+                <td>27, 67, 50</td>
+                <td>Cor Primária. Solidez, sustentabilidade e respeito ambiental (logotipos, uniformes principais e cabeçalhos).</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-chip" style="background:#40916C;"></span></td>
+                <td><strong>Verde Broto / Cerrado</strong></td>
+                <td><span class="hex-code">#40916C</span></td>
+                <td>64, 145, 108</td>
+                <td>Cor Secundária. Renovação, plantio de precisão e vitalidade (apoio gráfico, ícones e destaques).</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-chip" style="background:#E07A16;"></span></td>
+                <td><strong>Âmbar Maquinário</strong></td>
+                <td><span class="hex-code">#E07A16</span></td>
+                <td>224, 122, 22</td>
+                <td>Cor de Destaque (Acento). Máquinas pesadas, EPIs e segurança (botões, frota e sinalizações).</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-chip" style="background:#3D312A;"></span></td>
+                <td><strong>Terra do Cerrado</strong></td>
+                <td><span class="hex-code">#3D312A</span></td>
+                <td>61, 49, 42</td>
+                <td>Neutro Escuro. Textos longos e rodapés com aspecto orgânico ligado ao solo e à madeira.</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-chip" style="background:#F4F6F4;"></span></td>
+                <td><strong>Areia Clara / Celulose</strong></td>
+                <td><span class="hex-code">#F4F6F4</span></td>
+                <td>244, 246, 244</td>
+                <td>Fundo Claro. Conforto visual em documentos e slides; menor absorção térmica na frota.</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-chip" style="background:#6C757D;"></span></td>
+                <td><strong>Cinza Aço Industrial</strong></td>
+                <td><span class="hex-code">#6C757D</span></td>
+                <td>108, 117, 125</td>
+                <td>Neutro Médio. Engenharia e manutenção mecânica (bordas, tabelas, gráficos e textos secundários).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="guidelines-grid">
+          <div class="guideline-card">
+            <h4>Frota de Veículos e Caminhões-Oficina</h4>
+            <p>Base branca ou Areia Clara (#F4F6F4) para menor absorção térmica no MS, faixas laterais em Verde Eucalipto (#1B4332) e detalhes refletivos em Âmbar Maquinário (#E07A16).</p>
+          </div>
+          <div class="guideline-card">
+            <h4>Uniformes Operacionais</h4>
+            <p>Camisas em Cinza Aço (#6C757D) ou Verde Broto (#40916C) — que disfarçam a poeira vermelha — com faixas refletivas âmbar e logotipo bordado.</p>
+          </div>
+          <div class="guideline-card">
+            <h4>Documentação Técnica e Comercial</h4>
+            <p>Fundo claro limpo, títulos em Verde Eucalipto (#1B4332), textos em Terra do Cerrado (#3D312A) e indicadores em Verde Broto (#40916C) e Âmbar (#E07A16).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÍVEL 4.1 — Conteúdo / Blog -->
+    <section class="page-section alt-bg" id="blog">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Conteúdo &amp; Blog</div>
+          <h2 class="section-title">Pautas Técnicas</h2>
+          <p class="section-lead">
+            Orientações técnicas conectadas às frentes de serviço e governança da BioVerde Florestal.
+          </p>
+        </div>
+
+        <div class="blog-grid">
+          <article class="blog-card">
+            <div>
+              <h3>Como manter estradas florestais trafegáveis na chuva para tritrens e hexatrens</h3>
+              <p>Drenagem, cascalhamento e patrolamento preventivo.</p>
+            </div>
+            <span class="blog-ref" onclick="switchView('servico2')">
+              Acessar Manutenção de Estradas Florestais →
+            </span>
+          </article>
+
+          <article class="blog-card">
+            <div>
+              <h3>Boas práticas de SSMA e telemetria em frotas florestais no Cerrado</h3>
+              <p>Controle de fadiga, velocidade e prevenção de acidentes.</p>
+            </div>
+            <span class="blog-ref" onclick="switchView('servico4')">
+              Acessar Apoio Logístico &amp; Telemetria →
+            </span>
+          </article>
+
+          <article class="blog-card">
+            <div>
+              <h3>Prevenção a incêndios florestais e proteção de APPs na estiagem em Ribas do Rio Pardo</h3>
+              <p>Aceiros, rondas e caminhões-pipa.</p>
+            </div>
+            <span class="blog-ref" onclick="switchView('servico3')">
+              Acessar Brigada Ambiental e Prevenção →
+            </span>
+          </article>
+
+          <article class="blog-card">
+            <div>
+              <h3>Silvicultura de precisão e óleos biodegradáveis na proteção de solo e nascentes</h3>
+              <p>Sustentabilidade operacional e plantio mecanizado.</p>
+            </div>
+            <span class="blog-ref" onclick="switchView('servico1')">
+              Acessar Silvicultura de Precisão →
+            </span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÍVEL 4.2 — Páginas Legais (Minutas Resumidas — Privacidade e Termos) -->
+    <section class="page-section" id="legal">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Conformidade &amp; Legal</div>
+          <h2 class="section-title">Política de Privacidade (LGPD) e Termos de Uso</h2>
+        </div>
+
+        <div class="legal-grid">
+          <div class="legal-box">
+            <h3>Política de Privacidade (LGPD)</h3>
+            <p>
+              A BioVerde Logística &amp; Manejo Florestal Ltda. trata dados de contato, candidaturas e registros operacionais/telemetria estritamente para atendimento comercial, execução de serviços, segurança do trabalho e cumprimento legal, nos termos da Lei nº 13.709/2018 (LGPD). Solicitações e dúvidas podem ser encaminhadas a <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:700;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a>.
+            </p>
+          </div>
+
+          <div class="legal-box">
+            <h3>Termos de Uso</h3>
+            <p>
+              As informações institucionais, descritivos técnicos e condições comerciais apresentados neste material têm caráter informativo e de apresentação de serviços, sujeitos a validação técnica, disponibilidade operacional e formalização contratual específica.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 1: SILVICULTURA DE PRECISÃO
+       ========================================================================= -->
+  <div id="view-servico1" class="page-view">
+    <section class="dedicated-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <div class="breadcrumb-trail">
+            <button type="button" onclick="switchView('home', '#inicio')">Início</button>
+            <span>/</span>
+            <button type="button" onclick="switchView('home', '#servicos')">Serviços</button>
+            <span>/</span>
+            <strong style="color:#FFFFFF;">Silvicultura de Precisão</strong>
+          </div>
+          <span class="ticker-badge">Unidade Suzano (Projeto Cerrado) • Ribas do Rio Pardo – MS</span>
+        </div>
+
+        <div class="dedicated-grid">
+          <div>
+            <div class="hero-kicker">SILVICULTURA DE PRECISÃO • CERRADO SUL-MATO-GROSSENSE</div>
+            <h1 class="dedicated-title">
+              Silvicultura de <span style="color:var(--ambar-glow);">Precisão</span> para o Estande de Eucalipto
+            </h1>
+            <div class="dedicated-overview">
+              A <strong>Silvicultura de Precisão</strong> da <strong>BioVerde Logística &amp; Manejo Florestal Ltda.</strong> é a frente operacional dedicada à implantação, formação e manutenção inicial dos povoamentos florestais de eucalipto no Cerrado sul-mato-grossense, atendendo às fazendas próprias e parceiras da unidade da Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS. A operação combina mecanização, controle agronômico e conformidade ambiental para assegurar estabelecimento uniforme do estande florestal.
+            </div>
+            <div class="hero-cta-row" style="margin-bottom:0;">
+              <button type="button" class="btn btn-primary" onclick="openQuoteModal('Silvicultura de Precisão')">
+                Solicitar Proposta — Silvicultura de Precisão
+              </button>
+              <button type="button" class="btn btn-outline-light" onclick="switchView('home', '#inicio')">
+                ← Voltar ao Início
+              </button>
+            </div>
+          </div>
+
+          <aside class="dedicated-side-card">
+            <div class="dedicated-side-title">Parâmetros de Referência</div>
+            <ul class="dedicated-quick-list">
+              <li>
+                <strong>Área de Atuação</strong>
+                Fazendas próprias e parceiras da unidade Suzano (Projeto Cerrado) no raio de Ribas do Rio Pardo – MS.
+              </li>
+              <li>
+                <strong>Prazos de Referência</strong>
+                Mobilização inicial típica de 10 a 20 dias úteis após assinatura e liberação de áreas/SSMA; cronograma por talhão conforme janela climática.
+              </li>
+              <li>
+                <strong>Conformidade</strong>
+                Óleos hidráulicos biodegradáveis nas máquinas e telemetria embarcada em 100% da frota.
+              </li>
+            </ul>
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="openQuoteModal('Silvicultura de Precisão')">
+              Solicitar Proposta Operacional
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Escopo Técnico e Operacional</div>
+          <h2 class="section-title">Etapas da Silvicultura de Precisão</h2>
+        </div>
+
+        <div class="scope-detail-grid">
+          <article class="scope-detail-card">
+            <h3>Preparo Mecanizado de Solo</h3>
+            <ul>
+              <li>Execução de operações adequadas às características físicas e topográficas dos talhões (subsolagem, gradagem ou preparo mínimo/conservacionista), buscando favorecer o enraizamento das mudas e a infiltração da água da chuva sem agravar processos erosivos.</li>
+              <li>Alinhamento operacional com mapas de talhão, restrições de relevo e faixas de proteção ambiental.</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Plantio Mecanizado de Mudas de Eucalipto</h3>
+            <ul>
+              <li>Operação de plantio mecanizado sincronizada com o fornecimento e acondicionamento das mudas, priorizando espaçamento, profundidade de cova/sulco, firmeza do solo ao redor do torrão e rendimento por turno.</li>
+              <li>Acompanhamento de qualidade de plantio (prumo, cobertura do substrato, falhas e cadência) para garantir estande inicial uniforme.</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Adubação de Cobertura e Nutrição Florestal</h3>
+            <ul>
+              <li>Aplicação localizada ou em faixa/lanço de fertilizantes conforme prescrição técnica e janela climática, reduzindo perdas por lixiviação ou volatilização e apoiando o arranque inicial do eucalipto.</li>
+              <li>Controle de regulagem e calibração dos implementos para uniformidade de dosagem por hectare.</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Controle Integrado de Formigas Cortadeiras e Plantas Daninhas</h3>
+            <ul>
+              <li>Monitoramento, localização e combate técnico de formigas cortadeiras (como saúvas e quenquéns) e manejo de plantas daninhas que competem por água, luz e nutrientes nos talhões.</li>
+              <li>Execução sob critérios rígidos de segurança do trabalhador, deriva zero/controlada e respeito às distâncias mínimas de corpos d'água, nascentes e Áreas de Preservação Permanente (APPs).</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Conformidade Ambiental e Operacional</h3>
+            <ul>
+              <li>Uso de óleos hidráulicos biodegradáveis nas máquinas florestais para reduzir riscos de contaminação do solo e do lençol freático em caso de vazamento.</li>
+              <li>Telemetria embarcada em 100% da frota para monitoramento de velocidade, deslocamento e prevenção de fadiga.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="params-table-wrap">
+          <table class="params-table">
+            <tbody>
+              <tr>
+                <th>Área de Atuação</th>
+                <td>Fazendas próprias e parceiras da unidade Suzano (Projeto Cerrado) no raio de Ribas do Rio Pardo – MS.</td>
+              </tr>
+              <tr>
+                <th>Dúvida Frequente</th>
+                <td><strong>Como ocorre o controle ambiental durante as aplicações e o preparo?</strong> Com planejamento técnico de talhões, respeito às faixas de proteção e uso de óleos biodegradáveis nas máquinas.</td>
+              </tr>
+              <tr>
+                <th>Prazos de Referência</th>
+                <td>Mobilização inicial típica de 10 a 20 dias úteis após assinatura e liberação de áreas/SSMA; cronograma por talhão conforme janela climática.</td>
+              </tr>
+              <tr>
+                <th>Suporte e Base</th>
+                <td>Sede no Distrito Industrial de Ribas do Rio Pardo – MS, base avançada às margens da BR-262 e caminhões-oficina para manutenção preventiva e emergencial em campo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="service-cta-box">
+          <div class="service-cta-text">
+            <strong>Solicitar Proposta — Silvicultura de Precisão:</strong> Informe área estimada (ha), cronograma desejado e requisitos de SSMA para <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:800;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a> ou <strong>(67) 3238-0102</strong>.
+          </div>
+          <div class="service-cta-buttons">
+            <button type="button" class="btn btn-outline-green" onclick="switchView('servico2')">
+              Próximo: Manutenção de Estradas Florestais →
+            </button>
+            <button type="button" class="btn btn-primary" onclick="openQuoteModal('Silvicultura de Precisão')">
+              Solicitar Proposta
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 2: MANUTENÇÃO DE ESTRADAS FLORESTAIS
+       ========================================================================= -->
+  <div id="view-servico2" class="page-view">
+    <section class="dedicated-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <div class="breadcrumb-trail">
+            <button type="button" onclick="switchView('home', '#inicio')">Início</button>
+            <span>/</span>
+            <button type="button" onclick="switchView('home', '#servicos')">Serviços</button>
+            <span>/</span>
+            <strong style="color:#FFFFFF;">Manutenção de Estradas Florestais</strong>
+          </div>
+          <span class="ticker-badge">Unidade Suzano (Projeto Cerrado) • Ribas do Rio Pardo – MS</span>
+        </div>
+
+        <div class="dedicated-grid">
+          <div>
+            <div class="hero-kicker">MANUTENÇÃO DE ESTRADAS FLORESTAIS • TRITRENS &amp; HEXATRENS</div>
+            <h1 class="dedicated-title">
+              Manutenção de <span style="color:var(--ambar-glow);">Estradas Florestais</span> na Chuva e na Seca
+            </h1>
+            <div class="dedicated-overview">
+              A <strong>Manutenção de Estradas Florestais</strong> da <strong>BioVerde Logística &amp; Manejo Florestal Ltda.</strong> é a frente operacional focada na infraestrutura viária interna das fazendas e rotas de ligação até o escoamento, garantindo trafegabilidade contínua e segura para composições pesadas como caminhões tritrens e hexatrens durante todo o ano — inclusive no período chuvoso — para a unidade da Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS.
+            </div>
+            <div class="hero-cta-row" style="margin-bottom:0;">
+              <button type="button" class="btn btn-primary" onclick="openQuoteModal('Manutenção de Estradas Florestais')">
+                Solicitar Diagnóstico de Malha Viária
+              </button>
+              <button type="button" class="btn btn-outline-light" onclick="switchView('home', '#inicio')">
+                ← Voltar ao Início
+              </button>
+            </div>
+          </div>
+
+          <aside class="dedicated-side-card">
+            <div class="dedicated-side-title">Parâmetros de Referência</div>
+            <ul class="dedicated-quick-list">
+              <li>
+                <strong>Área de Atuação</strong>
+                Vias internas de fazendas e estradas florestais de escoamento para a unidade Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS.
+              </li>
+              <li>
+                <strong>Prazos de Referência</strong>
+                Vistoria técnica em até 3 dias úteis; início de frentes programadas em 5 a 15 dias úteis; atendimento emergencial conforme SLA contratual.
+              </li>
+              <li>
+                <strong>Suporte e Base</strong>
+                Sede no Distrito Industrial, base na BR-262, motoniveladoras, telemetria em 100% da frota e caminhões-oficina.
+              </li>
+            </ul>
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="openQuoteModal('Manutenção de Estradas Florestais')">
+              Solicitar Diagnóstico Viário
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Escopo Técnico e Operacional</div>
+          <h2 class="section-title">Frentes de Conservação e Escoamento</h2>
+        </div>
+
+        <div class="scope-detail-grid">
+          <article class="scope-detail-card">
+            <h3>Patrolamento e Conformação de Plataforma</h3>
+            <ul>
+              <li>Nivelamento de pistas com motoniveladoras para eliminar corrugação, sulcos de roda, abaulamentos irregulares e ondulações que comprometem a estabilidade das composições de carga.</li>
+              <li>Reconstrução do perfil transversal (camada de rolamento e abaulamento) para facilitar o escoamento superficial da água da chuva para fora da pista.</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Cascalhamento e Reforço de Subleito / Revestimento Primário</h3>
+            <ul>
+              <li>Extração (quando aplicável/licenciada), carregamento, transporte e aplicação de cascalho ou material granular de suporte em trechos críticos, curvas acentuadas, subidas, saídas de talhão e pontos de maior solicitação mecânica.</li>
+              <li>Compactação e conformação do material para suportar o peso por eixo e a frequência de passagem dos tritrens e hexatrens.</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Drenagem Superficial e Proteção contra Erosão</h3>
+            <ul>
+              <li>Abertura, limpeza e desassoreamento de valetas laterais, saídas d'água, bigodes/sangradouros e caixas de retenção/dissipação de energia.</li>
+              <li>Prevenção de processos erosivos nas margens das estradas e pontos de travessia, protegendo tanto a via quanto as áreas adjacentes e recursos hídricos.</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Continuidade Operacional na Chuva e na Seca</h3>
+            <ul>
+              <li>Priorização de rotas críticas de escoamento de madeira para evitar gargalos logísticos entre as frentes de colheita/transporte e o pátio industrial da Suzano.</li>
+              <li>Controle rigoroso de tráfego, sinalização de frentes ativas e operação com telemetria embarcada.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="params-table-wrap">
+          <table class="params-table">
+            <tbody>
+              <tr>
+                <th>Área de Atuação</th>
+                <td>Vias internas de fazendas e estradas florestais de escoamento para a unidade Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS.</td>
+              </tr>
+              <tr>
+                <th>Dúvida Frequente</th>
+                <td><strong>Vocês atendem trechos críticos com atoleiros ou erosão na chuva?</strong> Sim, priorizando pontos de drenagem, cascalhamento e patrolamento conforme criticidade logística.</td>
+              </tr>
+              <tr>
+                <th>Prazos de Referência</th>
+                <td>Vistoria técnica em até 3 dias úteis; início de frentes programadas em 5 a 15 dias úteis; atendimento emergencial conforme SLA contratual.</td>
+              </tr>
+              <tr>
+                <th>Suporte e Base</th>
+                <td>Sede no Distrito Industrial de Ribas do Rio Pardo – MS, base avançada às margens da BR-262, motoniveladoras, telemetria em 100% da frota e caminhões-oficina para manutenção em campo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="service-cta-box">
+          <div class="service-cta-text">
+            <strong>Solicitar Diagnóstico de Malha Viária:</strong> Envie a extensão das vias, pontos críticos e fluxo de tritrens/hexatrens para <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:800;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a> ou <strong>(67) 3238-0102</strong>.
+          </div>
+          <div class="service-cta-buttons">
+            <button type="button" class="btn btn-outline-green" onclick="switchView('servico3')">
+              Próximo: Brigada Ambiental e Prevenção →
+            </button>
+            <button type="button" class="btn btn-primary" onclick="openQuoteModal('Manutenção de Estradas Florestais')">
+              Solicitar Diagnóstico
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 3: BRIGADA AMBIENTAL E PREVENÇÃO A INCÊNDIOS
+       ========================================================================= -->
+  <div id="view-servico3" class="page-view">
+    <section class="dedicated-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <div class="breadcrumb-trail">
+            <button type="button" onclick="switchView('home', '#inicio')">Início</button>
+            <span>/</span>
+            <button type="button" onclick="switchView('home', '#servicos')">Serviços</button>
+            <span>/</span>
+            <strong style="color:#FFFFFF;">Brigada Ambiental e Prevenção a Incêndios</strong>
+          </div>
+          <span class="ticker-badge">Unidade Suzano (Projeto Cerrado) • Ribas do Rio Pardo – MS</span>
+        </div>
+
+        <div class="dedicated-grid">
+          <div>
+            <div class="hero-kicker">BRIGADA AMBIENTAL • PREVENÇÃO E PRONTA RESPOSTA</div>
+            <h1 class="dedicated-title">
+              <span style="color:var(--ambar-glow);">Brigada Ambiental</span> e Prevenção a Incêndios
+            </h1>
+            <div class="dedicated-overview">
+              A <strong>Brigada Ambiental e Prevenção a Incêndios</strong> da <strong>BioVerde Logística &amp; Manejo Florestal Ltda.</strong> é a frente preventiva e de pronta resposta voltada à redução do risco de incêndios florestais e à proteção dos ativos produtivos e ambientais no Cerrado, com atenção especial aos períodos de estiagem, atendendo à unidade da Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS.
+            </div>
+            <div class="hero-cta-row" style="margin-bottom:0;">
+              <button type="button" class="btn btn-primary" onclick="openQuoteModal('Brigada Ambiental e Prevenção a Incêndios')">
+                Agendar Avaliação Preventiva e de Brigada
+              </button>
+              <button type="button" class="btn btn-outline-light" onclick="switchView('home', '#inicio')">
+                ← Voltar ao Início
+              </button>
+            </div>
+          </div>
+
+          <aside class="dedicated-side-card">
+            <div class="dedicated-side-title">Parâmetros de Referência</div>
+            <ul class="dedicated-quick-list">
+              <li>
+                <strong>Área de Atuação</strong>
+                Talhões produtivos, divisas, rotas e Áreas de Preservação Permanente (APPs) ligadas à unidade Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS.
+              </li>
+              <li>
+                <strong>Prazos de Referência</strong>
+                Estruturação de ronda e posicionamento de caminhões-pipa em 7 a 15 dias úteis após validação de rotas, pontos de água e protocolos de emergência.
+              </li>
+              <li>
+                <strong>Suporte e Base</strong>
+                Sede no Distrito Industrial, base na BR-262, caminhões-pipa de resposta rápida, telemetria em 100% da frota e caminhões-oficina em campo.
+              </li>
+            </ul>
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="openQuoteModal('Brigada Ambiental e Prevenção a Incêndios')">
+              Agendar Avaliação Preventiva
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Escopo Técnico e Operacional</div>
+          <h2 class="section-title">Prevenção, Vigilância e Resposta Rápida</h2>
+        </div>
+
+        <div class="scope-detail-grid">
+          <article class="scope-detail-card">
+            <h3>Monitoramento e Manutenção de Aceiros</h3>
+            <ul>
+              <li>Inspeção periódica, limpeza e conservação de aceiros preventivos ao redor de talhões, divisas de fazendas, estradas e infraestruturas sensíveis para dificultar a propagação do fogo.</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Rondas Preventivas na Estiagem</h3>
+            <ul>
+              <li>Execução de rondas programadas e vigilância em horários e períodos de maior risco climático, baixa umidade e maior incidência de focos, com registro de ocorrências e condições de campo.</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Prontidão de Caminhões-Pipa e Resposta Rápida</h3>
+            <ul>
+              <li>Manutenção preventiva constante e posicionamento estratégico de caminhões-pipa para atuação ágil em ocorrências iniciais e apoio de contenção em áreas críticas.</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Proteção de APPs e Talhões Produtivos</h3>
+            <ul>
+              <li>Atuação integrada para resguardar Áreas de Preservação Permanente (APPs), nascentes, reservas e plantios comerciais de eucalipto.</li>
+              <li>Alinhamento estrito aos protocolos de SSMA e planos de emergência da operação.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="params-table-wrap">
+          <table class="params-table">
+            <tbody>
+              <tr>
+                <th>Área de Atuação</th>
+                <td>Talhões produtivos, divisas, rotas e Áreas de Preservação Permanente (APPs) ligadas à unidade Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS.</td>
+              </tr>
+              <tr>
+                <th>Dúvida Frequente</th>
+                <td><strong>A operação funciona apenas na seca?</strong> O monitoramento de aceiros e a prontidão preventiva são planejados ao longo do ano, com intensificação nas janelas de maior risco de incêndio.</td>
+              </tr>
+              <tr>
+                <th>Prazos de Referência</th>
+                <td>Estruturação de ronda e posicionamento de caminhões-pipa em 7 a 15 dias úteis após validação de rotas, pontos de água e protocolos de emergência.</td>
+              </tr>
+              <tr>
+                <th>Suporte e Base</th>
+                <td>Sede no Distrito Industrial de Ribas do Rio Pardo – MS, base avançada às margens da BR-262, caminhões-pipa de resposta rápida, telemetria em 100% da frota e caminhões-oficina em campo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="service-cta-box">
+          <div class="service-cta-text">
+            <strong>Agendar Avaliação Preventiva e de Brigada:</strong> Informe talhões, APPs e janelas sazonais para <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:800;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a> ou <strong>(67) 3238-0102</strong>.
+          </div>
+          <div class="service-cta-buttons">
+            <button type="button" class="btn btn-outline-green" onclick="switchView('servico4')">
+              Próximo: Apoio Logístico de Pátio e Campo →
+            </button>
+            <button type="button" class="btn btn-primary" onclick="openQuoteModal('Brigada Ambiental e Prevenção a Incêndios')">
+              Agendar Avaliação
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 4: APOIO LOGÍSTICO DE PÁTIO E MANUTENÇÃO EM CAMPO
+       ========================================================================= -->
+  <div id="view-servico4" class="page-view">
+    <section class="dedicated-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <div class="breadcrumb-trail">
+            <button type="button" onclick="switchView('home', '#inicio')">Início</button>
+            <span>/</span>
+            <button type="button" onclick="switchView('home', '#servicos')">Serviços</button>
+            <span>/</span>
+            <strong style="color:#FFFFFF;">Apoio Logístico de Pátio e Manutenção em Campo</strong>
+          </div>
+          <span class="ticker-badge">Unidade Suzano (Projeto Cerrado) • Ribas do Rio Pardo – MS</span>
+        </div>
+
+        <div class="dedicated-grid">
+          <div>
+            <div class="hero-kicker">APOIO LOGÍSTICO DE PÁTIO • MANUTENÇÃO EM CAMPO</div>
+            <h1 class="dedicated-title">
+              <span style="color:var(--ambar-glow);">Apoio Logístico de Pátio</span> e Manutenção em Campo
+            </h1>
+            <div class="dedicated-overview">
+              O <strong>Apoio Logístico de Pátio e Manutenção em Campo</strong> da <strong>BioVerde Logística &amp; Manejo Florestal Ltda.</strong> é a frente de suporte operacional que dá fluidez à movimentação de madeira e sustenta a disponibilidade mecânica das máquinas e veículos ligados à operação da unidade da Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS.
+            </div>
+            <div class="hero-cta-row" style="margin-bottom:0;">
+              <button type="button" class="btn btn-primary" onclick="openQuoteModal('Apoio Logístico de Pátio e Manutenção em Campo')">
+                Solicitar Dimensionamento de Apoio de Pátio e Oficina
+              </button>
+              <button type="button" class="btn btn-outline-light" onclick="switchView('home', '#inicio')">
+                ← Voltar ao Início
+              </button>
+            </div>
+          </div>
+
+          <aside class="dedicated-side-card">
+            <div class="dedicated-side-title">Parâmetros de Referência</div>
+            <ul class="dedicated-quick-list">
+              <li>
+                <strong>Área de Atuação</strong>
+                Áreas de pátio, pontos de apoio logístico e frentes operacionais ligadas à unidade Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS.
+              </li>
+              <li>
+                <strong>Prazos de Referência</strong>
+                Mobilização de equipe e caminhão-oficina em 5 a 15 dias úteis; tempo de resposta de campo definido em acordo de nível de serviço (SLA).
+              </li>
+              <li>
+                <strong>Suporte e Base</strong>
+                Sede no Distrito Industrial, base na BR-262, caminhões-oficina, telemetria em 100% da frota e mecânicos de campo.
+              </li>
+            </ul>
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="openQuoteModal('Apoio Logístico de Pátio e Manutenção em Campo')">
+              Solicitar Dimensionamento
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Escopo Técnico e Operacional</div>
+          <h2 class="section-title">Operação de Pátio, Limpeza e Oficina Móvel</h2>
+        </div>
+
+        <div class="scope-detail-grid">
+          <article class="scope-detail-card">
+            <h3>Movimentação Interna de Toras</h3>
+            <ul>
+              <li>Apoio operacional na organização, ordenação e movimentação interna de madeira/toras em áreas de pátio ou pontos de apoio logístico, contribuindo para o ritmo de abastecimento e descarga.</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Limpeza Industrial de Áreas de Descarga</h3>
+            <ul>
+              <li>Remoção de resíduos de casca, cavacos, terra, poeira e materiais acumulados nas áreas de descarga e circulação, mantendo o pátio limpo, organizado e seguro para manobras e circulação de pessoas e máquinas.</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Manutenção Mecânica Preventiva e Emergencial em Campo</h3>
+            <ul>
+              <li>Atuação de mecânicos de campo e caminhões-oficina equipados para intervenções preventivas programadas e atendimentos corretivos emergenciais diretamente nas frentes de trabalho ou em apoio a frotas terceirizadas.</li>
+              <li>Redução de tempo de máquina parada (downtime) e apoio à confiabilidade da frota florestal e de apoio.</li>
+            </ul>
+          </article>
+
+          <article class="scope-detail-card">
+            <h3>Telemetria, Segurança e Base na BR-262</h3>
+            <ul>
+              <li>Monitoramento por telemetria em 100% da frota (fadiga, velocidade e parâmetros operacionais) e suporte logístico facilitado pela sede no Distrito Industrial de Ribas do Rio Pardo – MS e base avançada às margens da BR-262.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="params-table-wrap">
+          <table class="params-table">
+            <tbody>
+              <tr>
+                <th>Área de Atuação</th>
+                <td>Áreas de pátio, pontos de apoio logístico e frentes operacionais ligadas à unidade Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS.</td>
+              </tr>
+              <tr>
+                <th>Dúvida Frequente</th>
+                <td><strong>Como funciona o suporte mecânico fora da base?</strong> Equipes móveis e caminhões-oficina realizam intervenções preventivas programadas e suportes emergenciais conforme o escopo acordado.</td>
+              </tr>
+              <tr>
+                <th>Prazos de Referência</th>
+                <td>Mobilização de equipe e caminhão-oficina em 5 a 15 dias úteis; tempo de resposta de campo definido em acordo de nível de serviço (SLA).</td>
+              </tr>
+              <tr>
+                <th>Suporte e Base</th>
+                <td>Sede no Distrito Industrial de Ribas do Rio Pardo – MS, base avançada às margens da BR-262, caminhões-oficina, telemetria em 100% da frota e mecânicos de campo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="service-cta-box">
+          <div class="service-cta-text">
+            <strong>Solicitar Dimensionamento de Apoio de Pátio e Oficina:</strong> Envie volume/fluxo operacional e exigências de frota para <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:800;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a> ou <strong>(67) 3238-0102</strong>.
+          </div>
+          <div class="service-cta-buttons">
+            <button type="button" class="btn btn-outline-green" onclick="switchView('home', '#inicio')">
+              ← Voltar ao Início
+            </button>
+            <button type="button" class="btn btn-primary" onclick="openQuoteModal('Apoio Logístico de Pátio e Manutenção em Campo')">
+              Solicitar Dimensionamento
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color:#FFFFFF;font-size:1rem;">BioVerde Logística &amp; Manejo Florestal Ltda. (BioVerde Florestal)</strong><br />
+          <span>Distrito Industrial &amp; Base BR-262 — Ribas do Rio Pardo – MS (CEP 79180-000)</span>
+        </div>
+        <div class="footer-links">
+          <a href="#inicio" onclick="goToHomeSection(event, '#inicio')">Início</a>
+          <a href="#servico-1" onclick="handleServiceLink(event, 'servico1')">Silvicultura de Precisão</a>
+          <a href="#servico-2" onclick="handleServiceLink(event, 'servico2')">Estradas Florestais</a>
+          <a href="#servico-3" onclick="handleServiceLink(event, 'servico3')">Brigada Ambiental</a>
+          <a href="#servico-4" onclick="handleServiceLink(event, 'servico4')">Apoio de Pátio e Campo</a>
+          <a href="#sobre" onclick="goToHomeSection(event, '#sobre')">Sobre &amp; SSMA</a>
+          <a href="#legal" onclick="goToHomeSection(event, '#legal')">LGPD &amp; Termos</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <span>comercial@bioverdeflorestal.com.br • ssma@bioverdeflorestal.com.br • rh@bioverdeflorestal.com.br • (67) 3238-0102</span>
+        <span>Atendimento administrativo: Seg a Sex, 07h30 às 17h30</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Solicitação de Orçamento / Proposta Operacional -->
+  <div class="modal-backdrop" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Solicitar Orçamento ou Proposta Operacional</h3>
+        <button type="button" class="close-btn" aria-label="Fechar janela" onclick="closeQuoteModal()">✕</button>
+      </div>
+      <p style="font-size:0.88rem;color:#6C757D;margin-bottom:1.1rem;">
+        Diretoria Comercial e de Operações — Ribas do Rio Pardo – MS (<strong>comercial@bioverdeflorestal.com.br</strong> | <strong>(67) 3238-0102</strong>).
+      </p>
+
+      <form id="quoteForm" onsubmit="handleQuoteSubmit(event)">
+        <div class="form-group">
+          <label for="frenteSelect">Frente Operacional / Serviço</label>
+          <select id="frenteSelect" name="frente">
+            <option value="Silvicultura de Precisão">Silvicultura de Precisão</option>
+            <option value="Manutenção de Estradas Florestais">Manutenção de Estradas Florestais</option>
+            <option value="Brigada Ambiental e Prevenção a Incêndios">Brigada Ambiental e Prevenção a Incêndios</option>
+            <option value="Apoio Logístico de Pátio e Manutenção em Campo">Apoio Logístico de Pátio e Manutenção em Campo</option>
+            <option value="Apoio Operacional / SSMA">Apoio Operacional / SSMA</option>
+          </select>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Card Serviço 1 -->
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-top-row">
+                <div class="pillar-icon">🌱</div>
+                <span class="pillar-sla-badge">Mobilização: 10–20 dias úteis</span>
+              </div>
+              <h3>Silvicultura de Precisão</h3>
+              <p>
+                Preparo de solo, plantio mecanizado de eucalipto, adubação de cobertura e controle integrado de formigas cortadeiras e plantas daninhas.
+              </p>
+            </div>
+            <div class="pillar-actions">
+              <a href="serviço_1.html.html" class="pillar-link" onclick="handleServiceLink(event, 'servico1')">
+                <span>Conhecer Silvicultura de Precisão</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card Serviço 2 -->
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-top-row">
+                <div class="pillar-icon">🚛</div>
+                <span class="pillar-sla-badge">Vistoria: até 3 dias úteis</span>
+              </div>
+              <h3>Manutenção de Estradas Florestais</h3>
+              <p>
+                Cascalhamento, patrolamento e drenagem das vias internas para tráfego contínuo de caminhões tritrens e hexatrens, inclusive na chuva.
+              </p>
+            </div>
+            <div class="pillar-actions">
+              <a href="Serviço_2.html.html" class="pillar-link" onclick="handleServiceLink(event, 'servico2')">
+                <span>Conhecer Estradas Florestais</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card Serviço 3 -->
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-top-row">
+                <div class="pillar-icon">🚒</div>
+                <span class="pillar-sla-badge">Prontidão: 7–15 dias úteis</span>
+              </div>
+              <h3>Brigada Ambiental e Prevenção a Incêndios</h3>
+              <p>
+                Monitoramento de aceiros, rondas preventivas na estiagem e caminhões-pipa prontos para resposta rápida em APPs e talhões.
+              </p>
+            </div>
+            <div class="pillar-actions">
+              <a href="Serviço_3.html.html" class="pillar-link" onclick="handleServiceLink(event, 'servico3')">
+                <span>Conhecer Brigada Ambiental</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card Serviço 4 -->
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-top-row">
+                <div class="pillar-icon">🛠️</div>
+                <span class="pillar-sla-badge">Mobilização: 5–15 dias úteis</span>
+              </div>
+              <h3>Apoio Logístico de Pátio e Campo</h3>
+              <p>
+                Movimentação interna de toras, limpeza industrial de áreas de descarga e caminhões-oficina para manutenção preventiva e emergencial.
+              </p>
+            </div>
+            <div class="pillar-actions">
+              <a href="serviço_4.html.html" class="pillar-link" onclick="handleServiceLink(event, 'servico4')">
+                <span>Conhecer Apoio de Pátio e Campo</span>
+                <span>→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÍVEL 2.2 — Confiança: Sobre (Missão, Visão, Valores, SSMA e Identidade) -->
+<!-- ... existing code ... -->
+    <!-- NÍVEL 2.4 — Ação Imediata: Contato e Base Operacional -->
+    <section class="page-section" id="contato">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag ambar-tag">Nível 2 • 2.4 Ação Imediata</div>
+          <h2 class="section-title">Contato e Base Operacional</h2>
+          <p class="section-lead">
+            Canais diretos de atendimento comercial, operacional, SSMA, suprimentos e RH local em Ribas do Rio Pardo – MS.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-label">Sede Operacional</div>
+            <div class="contact-value">Distrito Industrial de Ribas do Rio Pardo – MS (CEP 79180-000)</div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Base Avançada</div>
+            <div class="contact-value">Apoio operacional às margens da rodovia BR-262 — Ribas do Rio Pardo / MS</div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Atendimento Comercial e Contratos</div>
+            <div class="contact-value">
+              <a href="mailto:comercial@bioverdeflorestal.com.br">comercial@bioverdeflorestal.com.br</a><br />
+              <a href="tel:+556732380102">(67) 3238-0102</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">SSMA, Suprimentos e RH Local</div>
+            <div class="contact-value">
+              <a href="mailto:ssma@bioverdeflorestal.com.br">ssma@bioverdeflorestal.com.br</a><br />
+              <a href="mailto:rh@bioverdeflorestal.com.br">rh@bioverdeflorestal.com.br</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-label">Horário Administrativo</div>
+            <div class="contact-value">
+              Segunda a sexta-feira, das 07h30 às 17h30 (suporte operacional de campo conforme escala/contrato)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5 — Identidade Visual e Paleta de Cores Institucional -->
+    <section class="page-section alt-bg" id="identidade-visual">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Seção 5 • Identidade Visual e Paleta de Cores Institucional</div>
+          <h2 class="section-title">Paleta Oficial e Diretrizes de Aplicação Prática</h2>
+          <p class="section-lead">
+            Paleta oficial da BioVerde Florestal, equilibrando tons florestais e terrosos com o destaque âmbar para uniformes, frota, sinalização e documentos técnicos.
+          </p>
+        </div>
+
+        <div class="palette-table-wrap">
+          <table class="palette-table">
+            <thead>
+              <tr>
+                <th>Amostra</th>
+                <th>Nome da Cor</th>
+                <th>HEX</th>
+                <th>RGB</th>
+                <th>Aplicação e Significado na Marca</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="swatch-chip" style="background:#1B4332;"></span></td>
+                <td><strong>Verde Eucalipto Profundo</strong></td>
+                <td><span class="hex-code">#1B4332</span></td>
+                <td>27, 67, 50</td>
+                <td>Cor Primária. Solidez, sustentabilidade e respeito ambiental (logotipos, uniformes principais e cabeçalhos).</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-chip" style="background:#40916C;"></span></td>
+                <td><strong>Verde Broto / Cerrado</strong></td>
+                <td><span class="hex-code">#40916C</span></td>
+                <td>64, 145, 108</td>
+                <td>Cor Secundária. Renovação, plantio de precisão e vitalidade (apoio gráfico, ícones e destaques).</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-chip" style="background:#E07A16;"></span></td>
+                <td><strong>Âmbar Maquinário</strong></td>
+                <td><span class="hex-code">#E07A16</span></td>
+                <td>224, 122, 22</td>
+                <td>Cor de Destaque (Acento). Máquinas pesadas, EPIs e segurança (botões, frota e sinalizações).</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-chip" style="background:#3D312A;"></span></td>
+                <td><strong>Terra do Cerrado</strong></td>
+                <td><span class="hex-code">#3D312A</span></td>
+                <td>61, 49, 42</td>
+                <td>Neutro Escuro. Textos longos e rodapés com aspecto orgânico ligado ao solo e à madeira.</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-chip" style="background:#F4F6F4;"></span></td>
+                <td><strong>Areia Clara / Celulose</strong></td>
+                <td><span class="hex-code">#F4F6F4</span></td>
+                <td>244, 246, 244</td>
+                <td>Fundo Claro. Conforto visual em documentos e slides; menor absorção térmica na frota.</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-chip" style="background:#6C757D;"></span></td>
+                <td><strong>Cinza Aço Industrial</strong></td>
+                <td><span class="hex-code">#6C757D</span></td>
+                <td>108, 117, 125</td>
+                <td>Neutro Médio. Engenharia e manutenção mecânica (bordas, tabelas, gráficos e textos secundários).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="guidelines-grid">
+          <div class="guideline-card">
+            <h4>Frota de Veículos e Caminhões-Oficina</h4>
+            <p>Base branca ou Areia Clara (#F4F6F4) para menor absorção térmica no MS, faixas laterais em Verde Eucalipto (#1B4332) e detalhes refletivos em Âmbar Maquinário (#E07A16).</p>
+          </div>
+          <div class="guideline-card">
+            <h4>Uniformes Operacionais</h4>
+            <p>Camisas em Cinza Aço (#6C757D) ou Verde Broto (#40916C) — que disfarçam a poeira vermelha — com faixas refletivas âmbar e logotipo bordado.</p>
+          </div>
+          <div class="guideline-card">
+            <h4>Documentação Técnica e Comercial</h4>
+            <p>Fundo claro limpo, títulos em Verde Eucalipto (#1B4332), textos em Terra do Cerrado (#3D312A) e indicadores em Verde Broto (#40916C) e Âmbar (#E07A16).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÍVEL 4.1 — Conteúdo / Blog -->
+    <section class="page-section" id="blog">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Apoio (Fora do Topo) • 4.1 Conteúdo / Blog</div>
+          <h2 class="section-title">Pautas Técnicas com Links Internos</h2>
+          <p class="section-lead">
+            Artigos e orientações técnicas conectadas às frentes de serviço e governança da BioVerde Florestal.
+          </p>
+        </div>
+
+        <div class="blog-grid">
+          <article class="blog-card">
+            <div>
+              <h3>Como manter estradas florestais trafegáveis na chuva para tritrens e hexatrens</h3>
+              <p>Drenagem, cascalhamento e patrolamento preventivo.</p>
+            </div>
+            <span class="blog-ref" onclick="switchView('servico2')">
+              Acessar Frente: Manutenção de Estradas Florestais →
+            </span>
+          </article>
+
+          <article class="blog-card">
+            <div>
+              <h3>Boas práticas de SSMA e telemetria em frotas florestais no Cerrado</h3>
+              <p>Controle de fadiga, velocidade e prevenção de acidentes.</p>
+            </div>
+            <span class="blog-ref" onclick="switchView('servico4')">
+              Acessar Frente: Apoio Logístico &amp; Telemetria →
+            </span>
+          </article>
+
+          <article class="blog-card">
+            <div>
+              <h3>Prevenção a incêndios florestais e proteção de APPs na estiagem em Ribas do Rio Pardo</h3>
+              <p>Aceiros, rondas e caminhões-pipa.</p>
+            </div>
+            <span class="blog-ref" onclick="switchView('servico3')">
+              Acessar Frente: Brigada Ambiental e Prevenção →
+            </span>
+          </article>
+
+          <article class="blog-card">
+            <div>
+              <h3>Silvicultura de precisão e óleos biodegradáveis na proteção de solo e nascentes</h3>
+              <p>Sustentabilidade operacional e plantio mecanizado.</p>
+            </div>
+            <span class="blog-ref" onclick="switchView('servico1')">
+              Acessar Frente: Silvicultura de Precisão →
+            </span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÍVEL 4.2 — Páginas Legais (Minutas Resumidas — Privacidade e Termos) -->
+    <section class="page-section alt-bg" id="legal">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Apoio (Fora do Topo) • 4.2 Páginas Legais</div>
+          <h2 class="section-title">Política de Privacidade (LGPD) e Termos de Uso</h2>
+        </div>
+
+        <div class="legal-grid">
+          <div class="legal-box">
+            <h3>Política de Privacidade (LGPD)</h3>
+            <p>
+              A BioVerde Logística &amp; Manejo Florestal Ltda. trata dados de contato, candidaturas e registros operacionais/telemetria estritamente para atendimento comercial, execução de serviços, segurança do trabalho e cumprimento legal, nos termos da Lei nº 13.709/2018 (LGPD). Solicitações e dúvidas podem ser encaminhadas a <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:700;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a>.
+            </p>
+          </div>
+
+          <div class="legal-box">
+            <h3>Termos de Uso</h3>
+            <p>
+              As informações institucionais, descritivos técnicos e condições comerciais apresentados neste material têm caráter informativo e de apresentação de serviços, sujeitos a validação técnica, disponibilidade operacional e formalização contratual específica.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 1: SERVIÇO 1 — SILVICULTURA DE PRECISÃO
+       ========================================================================= -->
+  <div id="view-servico1" class="page-view">
+    <section class="dedicated-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <div class="breadcrumb-trail">
+            <button type="button" onclick="switchView('home', '#inicio')">Início</button>
+            <span>/</span>
+            <button type="button" onclick="switchView('home', '#servicos')">Serviços</button>
+            <span>/</span>
+            <strong style="color:#FFFFFF;">Silvicultura de Precisão</strong>
+          </div>
+          <span class="ticker-badge">Portfólio Operacional BioVerde Florestal</span>
+        </div>
+
+        <div class="dedicated-grid">
+          <div>
+            <div class="hero-kicker">FRENTE OPERACIONAL 01 • CERRADO SUL-MATO-GROSSENSE</div>
+            <h1 class="dedicated-title">
+              Silvicultura de <span style="color:var(--ambar-glow);">Precisão</span> para o Estande de Eucalipto
+            </h1>
+            <div class="dedicated-overview">
+              A <strong>Silvicultura de Precisão</strong> da <strong>BioVerde Logística &amp; Manejo Florestal Ltda.</strong> é a frente operacional dedicada à implantação, formação e manutenção inicial dos povoamentos florestais de eucalipto no Cerrado sul-mato-grossense, atendendo às fazendas próprias e parceiras da unidade da Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS. A operação combina mecanização, controle agronômico e conformidade ambiental para assegurar estabelecimento uniforme do estande florestal.
+            </div>
+            <div class="hero-cta-row" style="margin-bottom:0;">
+              <button type="button" class="btn btn-primary" onclick="openQuoteModal('3.1 Silvicultura de Precisão')">
+                Solicitar Proposta — Silvicultura de Precisão
+              </button>
+              <button type="button" class="btn btn-outline-light" onclick="switchView('home', '#inicio')">
+                ← Voltar à Página Inicial
+              </button>
+            </div>
+          </div>
+<!-- ... existing code ... -->
+        <div class="service-cta-box">
+          <div class="service-cta-text">
+            <strong>SOLICITAR PROPOSTA — SILVICULTURA DE PRECISÃO:</strong> Informe área estimada (ha), cronograma desejado e requisitos de SSMA para <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:800;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a> ou <strong>(67) 3238-0102</strong>.
+          </div>
+          <div class="service-cta-buttons">
+            <button type="button" class="btn btn-outline-green" onclick="switchView('servico2')">
+              Próxima Frente: Estradas Florestais →
+            </button>
+            <button type="button" class="btn btn-primary" onclick="openQuoteModal('3.1 Silvicultura de Precisão')">
+              Solicitar Proposta
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 2: SERVIÇO 2 — MANUTENÇÃO DE ESTRADAS FLORESTAIS
+       ========================================================================= -->
+  <div id="view-servico2" class="page-view">
+    <section class="dedicated-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <div class="breadcrumb-trail">
+            <button type="button" onclick="switchView('home', '#inicio')">Início</button>
+            <span>/</span>
+            <button type="button" onclick="switchView('home', '#servicos')">Serviços</button>
+            <span>/</span>
+            <strong style="color:#FFFFFF;">Manutenção de Estradas Florestais</strong>
+          </div>
+          <span class="ticker-badge">Portfólio Operacional BioVerde Florestal</span>
+        </div>
+
+        <div class="dedicated-grid">
+          <div>
+            <div class="hero-kicker">FRENTE OPERACIONAL 02 • TRITRENS &amp; HEXATRENS</div>
+            <h1 class="dedicated-title">
+              Manutenção de <span style="color:var(--ambar-glow);">Estradas Florestais</span> na Chuva e na Seca
+            </h1>
+            <div class="dedicated-overview">
+              A <strong>Manutenção de Estradas Florestais</strong> da <strong>BioVerde Logística &amp; Manejo Florestal Ltda.</strong> é a frente operacional focada na infraestrutura viária interna das fazendas e rotas de ligação até o escoamento, garantindo trafegabilidade contínua e segura para composições pesadas como caminhões tritrens e hexatrens durante todo o ano — inclusive no período chuvoso — para a unidade da Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS.
+            </div>
+            <div class="hero-cta-row" style="margin-bottom:0;">
+              <button type="button" class="btn btn-primary" onclick="openQuoteModal('3.2 Manutenção de Estradas Florestais')">
+                Solicitar Diagnóstico de Malha Viária
+              </button>
+              <button type="button" class="btn btn-outline-light" onclick="switchView('home', '#inicio')">
+                ← Voltar à Página Inicial
+              </button>
+            </div>
+          </div>
+<!-- ... existing code ... -->
+        <div class="service-cta-box">
+          <div class="service-cta-text">
+            <strong>SOLICITAR DIAGNÓSTICO DE MALHA VIÁRIA:</strong> Envie a extensão das vias, pontos críticos e fluxo de tritrens/hexatrens para <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:800;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a> ou <strong>(67) 3238-0102</strong>.
+          </div>
+          <div class="service-cta-buttons">
+            <button type="button" class="btn btn-outline-green" onclick="switchView('servico3')">
+              Próxima Frente: Brigada Ambiental →
+            </button>
+            <button type="button" class="btn btn-primary" onclick="openQuoteModal('3.2 Manutenção de Estradas Florestais')">
+              Solicitar Diagnóstico
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 3: SERVIÇO 3 — BRIGADA AMBIENTAL E PREVENÇÃO A INCÊNDIOS
+       ========================================================================= -->
+  <div id="view-servico3" class="page-view">
+    <section class="dedicated-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <div class="breadcrumb-trail">
+            <button type="button" onclick="switchView('home', '#inicio')">Início</button>
+            <span>/</span>
+            <button type="button" onclick="switchView('home', '#servicos')">Serviços</button>
+            <span>/</span>
+            <strong style="color:#FFFFFF;">Brigada Ambiental e Prevenção a Incêndios</strong>
+          </div>
+          <span class="ticker-badge">Portfólio Operacional BioVerde Florestal</span>
+        </div>
+
+        <div class="dedicated-grid">
+          <div>
+            <div class="hero-kicker">FRENTE OPERACIONAL 03 • PREVENÇÃO E PRONTA RESPOSTA</div>
+            <h1 class="dedicated-title">
+              <span style="color:var(--ambar-glow);">Brigada Ambiental</span> e Prevenção a Incêndios
+            </h1>
+            <div class="dedicated-overview">
+              A <strong>Brigada Ambiental e Prevenção a Incêndios</strong> da <strong>BioVerde Logística &amp; Manejo Florestal Ltda.</strong> é a frente preventiva e de pronta resposta voltada à redução do risco de incêndios florestais e à proteção dos ativos produtivos e ambientais no Cerrado, com atenção especial aos períodos de estiagem, atendendo à unidade da Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS.
+            </div>
+            <div class="hero-cta-row" style="margin-bottom:0;">
+              <button type="button" class="btn btn-primary" onclick="openQuoteModal('3.3 Brigada Ambiental e Prevenção a Incêndios')">
+                Agendar Avaliação Preventiva e de Brigada
+              </button>
+              <button type="button" class="btn btn-outline-light" onclick="switchView('home', '#inicio')">
+                ← Voltar à Página Inicial
+              </button>
+            </div>
+          </div>
+<!-- ... existing code ... -->
+        <div class="service-cta-box">
+          <div class="service-cta-text">
+            <strong>AGENDAR AVALIAÇÃO PREVENTIVA E DE BRIGADA:</strong> Informe talhões, APPs e janelas sazonais para <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:800;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a> ou <strong>(67) 3238-0102</strong>.
+          </div>
+          <div class="service-cta-buttons">
+            <button type="button" class="btn btn-outline-green" onclick="switchView('servico4')">
+              Próxima Frente: Apoio de Pátio e Campo →
+            </button>
+            <button type="button" class="btn btn-primary" onclick="openQuoteModal('3.3 Brigada Ambiental e Prevenção a Incêndios')">
+              Agendar Avaliação
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 4: SERVIÇO 4 — APOIO LOGÍSTICO DE PÁTIO E MANUTENÇÃO EM CAMPO
+       ========================================================================= -->
+  <div id="view-servico4" class="page-view">
+    <section class="dedicated-hero">
+      <div class="container">
+        <div class="breadcrumb-row">
+          <div class="breadcrumb-trail">
+            <button type="button" onclick="switchView('home', '#inicio')">Início</button>
+            <span>/</span>
+            <button type="button" onclick="switchView('home', '#servicos')">Serviços</button>
+            <span>/</span>
+            <strong style="color:#FFFFFF;">Apoio Logístico de Pátio e Manutenção em Campo</strong>
+          </div>
+          <span class="ticker-badge">Portfólio Operacional BioVerde Florestal</span>
+        </div>
+
+        <div class="dedicated-grid">
+          <div>
+            <div class="hero-kicker">FRENTE OPERACIONAL 04 • PÁTIO &amp; OFICINA MÓVEL</div>
+            <h1 class="dedicated-title">
+              <span style="color:var(--ambar-glow);">Apoio Logístico de Pátio</span> e Manutenção em Campo
+            </h1>
+            <div class="dedicated-overview">
+              O <strong>Apoio Logístico de Pátio e Manutenção em Campo</strong> da <strong>BioVerde Logística &amp; Manejo Florestal Ltda.</strong> é a frente de suporte operacional que dá fluidez à movimentação de madeira e sustenta a disponibilidade mecânica das máquinas e veículos ligados à operação da unidade da Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS.
+            </div>
+            <div class="hero-cta-row" style="margin-bottom:0;">
+              <button type="button" class="btn btn-primary" onclick="openQuoteModal('3.4 Apoio Logístico de Pátio e Manutenção em Campo')">
+                Solicitar Dimensionamento de Apoio de Pátio e Oficina
+              </button>
+              <button type="button" class="btn btn-outline-light" onclick="switchView('home', '#inicio')">
+                ← Voltar à Página Inicial
+              </button>
+            </div>
+          </div>
+<!-- ... existing code ... -->
+      // Atualiza estado ativo nos itens do Mega Menu e no link Início
+      const navInicio = document.getElementById('nav-link-inicio');
+      if (navInicio) navInicio.classList.toggle('active', viewKey === 'home');
+
+      const menuMap = {
+        servico1: 'menu-item-s1',
+        servico2: 'menu-item-s2',
+        servico3: 'menu-item-s3',
+        servico4: 'menu-item-s4'
+      };
+      Object.keys(menuMap).forEach((k) => {
+        const item = document.getElementById(menuMap[k]);
+        if (item) item.classList.toggle('active-item', k === viewKey);
+      });
+
+      servicesTrigger.classList.toggle('has-active-service', viewKey !== 'home');
+      closeServicesDropdown();
+      closeMobileMenu();
+
+      if (anchorSelector) {
+        setTimeout(() => {
+          const target = document.querySelector(anchorSelector);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 40);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /**
+     * Intercepta o clique nos links de serviço para exibir a página do serviço
+     */
+    function handleServiceLink(event, serviceKey) {
+      if (event) {
+        event.preventDefault();
+      }
+      switchView(serviceKey);
+    }
+
+    /**
+     * Navega para uma seção da Página Inicial mesmo quando o usuário estiver visualizando um Serviço
+     */
+    function goToHomeSection(event, selector) {
+      if (event) {
+        event.preventDefault();
+      }
+      switchView('home', selector);
+    }
+
+    /**
+     * Seleciona aba no Nível 3 da Home
+     */
+    function selectServiceTab(key) {
+      const keys = ['silvicultura', 'estradas', 'brigada', 'patio'];
+      keys.forEach((k) => {
+        const btn = document.getElementById('tab-' + k);
+        const panel = document.getElementById('panel-' + k);
+        if (btn) btn.classList.toggle('active', k === key);
+        if (panel) panel.classList.toggle('active', k === key);
+      });
+    }
+
+    /**
+     * Modal de Orçamento / Proposta Operacional
+     */
+    function openQuoteModal(presetService) {
+      const modal = document.getElementById('quoteModal');
+      const select = document.getElementById('frenteSelect');
+      const status = document.getElementById('quoteStatus');
+      status.style.display = 'none';
+      if (presetService) {
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === presetService) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      modal.classList.add('open');
+    }
+
+    function closeQuoteModal() {
+      document.getElementById('quoteModal').classList.remove('open');
+    }
+
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      const frente = document.getElementById('frenteSelect').value;
+      const empresa = document.getElementById('empresaInput').value.trim();
+      const contato = document.getElementById('contatoInput').value.trim();
+      const escopo = document.getElementById('escopoInput').value.trim();
+      const status = document.getElementById('quoteStatus');
+
+      const subject = encodeURIComponent(`Proposta Operacional [${frente}] - ${empresa}`);
+      const body = encodeURIComponent(
+        `Frente: ${frente}\nEmpresa/Fazenda: ${empresa}\nContato: ${contato}\n\nEspecificações:\n${escopo}`
+      );
+
+      status.style.display = 'block';
+      status.innerHTML =
+        `Solicitação estruturada para <strong>${empresa}</strong> (${frente}). ` +
+        `Você pode enviar diretamente por e-mail clicando <a href="mailto:comercial@bioverdeflorestal.com.br?subject=${subject}&body=${body}" style="text-decoration:underline;font-weight:800;">aqui</a> ou ligar para <strong>(67) 3238-0102</strong>.`;
+    }
+
+    document.getElementById('quoteModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeQuoteModal();
+      }
+    });
+  </script>
+</body>
+</html>
