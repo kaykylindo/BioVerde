@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioVerde Florestal — Operações Florestais e Logística no Cerrado | Ribas do Rio Pardo – MS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde-eucalipto: #1B4332;
+      --verde-eucalipto-dark: #112C20;
+      --verde-broto: #40916C;
+      --verde-broto-bright: #52B788;
+      --ambar-maquinario: #E07A16;
+      --ambar-vibrante: #F48C06;
+      --ambar-glow: #FF9F1C;
+      --terra-cerrado: #3D312A;
+      --areia-celulose: #F4F6F4;
+      --branco-puro: #FFFFFF;
+      --cinza-aco: #6C757D;
+      --borda-suave: #DCE3DE;
+      --sombra-card: 0 10px 30px rgba(27, 67, 50, 0.08);
+      --sombra-hover: 0 18px 40px rgba(27, 67, 50, 0.14);
+      --raio: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--areia-celulose);
+      color: var(--terra-cerrado);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1220px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Barra superior de alerta / SSMA & Projeto Cerrado */
+    .top-ticker {
+      background: linear-gradient(90deg, var(--verde-eucalipto-dark) 0%, var(--verde-eucalipto) 55%, #245943 100%);
+      color: var(--branco-puro);
+      padding: 0.6rem 0;
+      font-size: 0.85rem;
+      border-bottom: 3px solid var(--ambar-maquinario);
+    }
+
+    .top-ticker-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .ticker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(244, 140, 6, 0.2);
+      border: 1px solid rgba(255, 159, 28, 0.45);
+      color: #FFD166;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    .ticker-contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 500;
+    }
+
+    .ticker-contact a:hover {
+      color: var(--ambar-glow);
+    }
+
+    /* Cabeçalho / Navegação */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--borda-suave);
+      box-shadow: 0 4px 20px rgba(27, 67, 50, 0.05);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      gap: 1rem;
+    }
+
+    .logo-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .logo-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--areia-celulose);
+      border: 1.5px solid var(--borda-suave);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--verde-eucalipto);
+      display: flex;
+      align-items: baseline;
+    }
+
+    .logo-name span.accent-bar {
+      display: inline-block;
+      width: 14px;
+      height: 4px;
+      background: var(--ambar-maquinario);
+      border-radius: 99px;
+      margin-left: 2px;
+      transform: translateY(-2px);
+    }
+
+    .logo-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--cinza-aco);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+    }
+
+    nav.desktop-nav a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--terra-cerrado);
+      padding: 0.35rem 0;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    nav.desktop-nav a:hover,
+    nav.desktop-nav a.active {
+      color: var(--verde-broto);
+    }
+
+    nav.desktop-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--verde-broto), var(--ambar-maquinario));
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    nav.desktop-nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 12px;
+      padding: 0.78rem 1.35rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.22s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--ambar-maquinario) 0%, var(--ambar-vibrante) 100%);
+      color: var(--branco-puro);
+      box-shadow: 0 8px 20px rgba(224, 122, 22, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(224, 122, 22, 0.42);
+      background: linear-gradient(135deg, var(--ambar-vibrante) 0%, var(--ambar-glow) 100%);
+    }
+
+    .btn-secondary {
+      background: var(--verde-eucalipto);
+      color: var(--branco-puro);
+      box-shadow: 0 8px 18px rgba(27, 67, 50, 0.22);
+    }
+
+    .btn-secondary:hover {
+      background: var(--verde-broto);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--branco-puro);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--ambar-glow);
+    }
+
+    .btn-outline-green {
+      background: transparent;
+      color: var(--verde-eucalipto);
+      border: 1.5px solid var(--verde-broto);
+    }
+
+    .btn-outline-green:hover {
+      background: var(--verde-broto);
+      color: var(--branco-puro);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      color: var(--verde-eucalipto);
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    /* NÍVEL 1 — HERO & DIRECIONAMENTO RÁPIDO */
+    .hero-section {
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(244, 140, 6, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(82, 183, 136, 0.22) 0%, transparent 45%),
+        linear-gradient(135deg, var(--verde-eucalipto-dark) 0%, var(--verde-eucalipto) 58%, #235842 100%);
+      color: var(--branco-puro);
+      padding: 4.2rem 0 4.5rem;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(64, 145, 108, 0.28);
+      border: 1px solid rgba(82, 183, 136, 0.55);
+      color: #B7E4C7;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-kicker .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ambar-glow);
+      box-shadow: 0 0 10px var(--ambar-glow);
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.1vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 1.1rem;
+      color: var(--branco-puro);
+    }
+
+    .hero-title .highlight-ambar {
+      color: var(--ambar-glow);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: #E2ECE6;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      color: #CFE0D6;
+      margin-bottom: 1.85rem;
+      max-width: 68ch;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .quick-route-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 4px solid var(--ambar-vibrante);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .quick-route-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ambar-glow);
+      margin-bottom: 0.65rem;
+    }
+
+    .quick-route-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #F0F6F2;
+    }
+
+    .quick-route-list a {
+      color: #FFD166;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .quick-route-list a:hover {
+      color: var(--branco-puro);
+    }
+
+    /* Card de Identidade Visual & Indicadores Operacionais no Hero */
+    .hero-showcase {
+      background: var(--branco-puro);
+      color: var(--terra-cerrado);
+      border-radius: 22px;
+      padding: 1.75rem;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+      border-top: 6px solid var(--ambar-maquinario);
+    }
+
+    .brand-card-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--borda-suave);
+    }
+
+    .brand-card-legal {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--cinza-aco);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.65rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+
+    .kpi-tile {
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      border-radius: 12px;
+      padding: 0.85rem;
+      text-align: left;
+    }
+
+    .kpi-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--verde-eucalipto);
+      line-height: 1.15;
+    }
+
+    .kpi-num.ambar {
+      color: var(--ambar-maquinario);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--cinza-aco);
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    /* Seções Gerais */
+    section.page-section {
+      padding: 4.5rem 0;
+    }
+
+    section.alt-bg {
+      background: var(--branco-puro);
+      border-top: 1px solid var(--borda-suave);
+      border-bottom: 1px solid var(--borda-suave);
+    }
+
+    .section-header {
+      max-width: 780px;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--verde-broto);
+      background: rgba(64, 145, 108, 0.14);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-tag.ambar-tag {
+      color: var(--ambar-maquinario);
+      background: rgba(224, 122, 22, 0.14);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      font-weight: 700;
+      color: var(--verde-eucalipto);
+      line-height: 1.18;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-lead {
+      font-size: 1rem;
+      color: var(--terra-cerrado);
+    }
+
+    /* NÍVEL 2.1 — 4 Frentes Integradas */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .pillar-card {
+      background: var(--branco-puro);
+      border: 1px solid var(--borda-suave);
+      border-radius: var(--raio);
+      padding: 1.6rem;
+      box-shadow: var(--sombra-card);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--verde-broto), var(--ambar-maquinario));
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--sombra-hover);
+      border-color: var(--verde-broto);
+    }
+
+    .pillar-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(64, 145, 108, 0.16), rgba(224, 122, 22, 0.16));
+      color: var(--verde-eucalipto);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.2rem;
+      color: var(--verde-eucalipto);
+      margin-bottom: 0.6rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.93rem;
+      color: var(--terra-cerrado);
+      margin-bottom: 1.25rem;
+    }
+
+    .pillar-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ambar-maquinario);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pillar-link:hover {
+      color: var(--verde-eucalipto);
+    }
+
+    /* NÍVEL 2.2 — Missão, Visão, SSMA e Valores */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .mv-card {
+      border-radius: var(--raio);
+      padding: 1.85rem;
+      border: 1px solid var(--borda-suave);
+      background: var(--areia-celulose);
+    }
+
+    .mv-card.missao {
+      border-left: 6px solid var(--verde-broto);
+    }
+
+    .mv-card.visao {
+      border-left: 6px solid var(--ambar-maquinario);
+    }
+
+    .mv-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--verde-eucalipto);
+      margin-bottom: 0.5rem;
+    }
+
+    .mv-card.visao .mv-label {
+      color: var(--ambar-maquinario);
+    }
+
+    .mv-card blockquote {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--terra-cerrado);
+      font-style: italic;
+    }
+
+    .about-ssma-banner {
+      background: linear-gradient(120deg, var(--verde-eucalipto) 0%, #245C45 100%);
+      color: var(--branco-puro);
+      border-radius: var(--raio);
+      padding: 1.65rem 1.85rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      border-bottom: 4px solid var(--ambar-vibrante);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .value-box {
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      border-radius: 14px;
+      padding: 1.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .value-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--ambar-maquinario);
+    }
+
+    .value-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--verde-eucalipto);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .value-title::before {
+      content: "▪";
+      color: var(--ambar-maquinario);
+      font-size: 1.1rem;
+    }
+
+    .value-desc {
+      font-size: 0.88rem;
+      color: var(--terra-cerrado);
+    }
+
+    /* NÍVEL 2.3 — Cases Operacionais de Referência */
+    .cases-note {
+      background: #FFF8EB;
+      border: 1px solid #F3C677;
+      border-left: 5px solid var(--ambar-maquinario);
+      color: var(--terra-cerrado);
+      padding: 0.95rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .case-card {
+      background: var(--branco-puro);
+      border: 1px solid var(--borda-suave);
+      border-radius: var(--raio);
+      padding: 1.65rem;
+      box-shadow: var(--sombra-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .case-tag {
+      align-self: flex-start;
+      background: var(--verde-eucalipto);
+      color: var(--branco-puro);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .case-card:nth-child(2) .case-tag {
+      background: var(--ambar-maquinario);
+    }
+
+    .case-card:nth-child(3) .case-tag {
+      background: var(--verde-broto);
+    }
+
+    .case-card h3 {
+      font-size: 1.15rem;
+      color: var(--verde-eucalipto);
+    }
+
+    .case-card p {
+      font-size: 0.92rem;
+      color: var(--terra-cerrado);
+    }
+
+    /* NÍVEL 3 — Profundidade por Serviço (Abas / Seletor Interativo + Todos os Detalhes) */
+    .service-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tab-btn {
+      background: var(--branco-puro);
+      border: 1.5px solid var(--borda-suave);
+      color: var(--verde-eucalipto);
+      padding: 0.7rem 1.15rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--verde-broto);
+    }
+
+    .tab-btn.active {
+      background: var(--verde-eucalipto);
+      color: var(--branco-puro);
+      border-color: var(--verde-eucalipto);
+      box-shadow: 0 8px 18px rgba(27, 67, 50, 0.22);
+    }
+
+    .service-panel {
+      display: none;
+      background: var(--branco-puro);
+      border: 1px solid var(--borda-suave);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--sombra-card);
+      border-top: 5px solid var(--ambar-maquinario);
+    }
+
+    .service-panel.active {
+      display: block;
+      animation: fadePanel 0.28s ease;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .service-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--borda-suave);
+    }
+
+    .service-panel-header h3 {
+      font-size: 1.5rem;
+      color: var(--verde-eucalipto);
+    }
+
+    .sla-pill {
+      background: rgba(64, 145, 108, 0.14);
+      color: var(--verde-eucalipto);
+      border: 1px solid rgba(64, 145, 108, 0.35);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .service-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-box {
+      background: var(--areia-celulose);
+      border-radius: 12px;
+      padding: 1.15rem;
+      border: 1px solid var(--borda-suave);
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--verde-broto);
+      margin-bottom: 0.4rem;
+    }
+
+    .meta-box p {
+      font-size: 0.91rem;
+      color: var(--terra-cerrado);
+    }
+
+    .service-cta-box {
+      background: linear-gradient(120deg, rgba(27, 67, 50, 0.06), rgba(224, 122, 22, 0.1));
+      border: 1px solid rgba(224, 122, 22, 0.3);
+      border-radius: 14px;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .service-cta-text {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--terra-cerrado);
+      max-width: 72ch;
+    }
+
+    /* NÍVEL 2.4 — Contato e Base Operacional */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .contact-card {
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ambar-maquinario);
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--verde-eucalipto);
+    }
+
+    .contact-value a {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* NÍVEL 4.1 — Blog / Conteúdo */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .blog-card {
+      background: var(--branco-puro);
+      border: 1px solid var(--borda-suave);
+      border-radius: var(--raio);
+      padding: 1.45rem;
+      box-shadow: var(--sombra-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .blog-card h3 {
+      font-size: 1.05rem;
+      color: var(--verde-eucalipto);
+      line-height: 1.35;
+    }
+
+    .blog-card p {
+      font-size: 0.9rem;
+      color: var(--terra-cerrado);
+    }
+
+    .blog-ref {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--verde-broto);
+      border-top: 1px dashed var(--borda-suave);
+      padding-top: 0.7rem;
+    }
+
+    /* SEÇÃO 5 — Identidade Visual e Paleta Oficial */
+    .palette-table-wrap {
+      overflow-x: auto;
+      background: var(--branco-puro);
+      border-radius: var(--raio);
+      border: 1px solid var(--borda-suave);
+      box-shadow: var(--sombra-card);
+      margin-bottom: 1.75rem;
+    }
+
+    table.palette-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      text-align: left;
+    }
+
+    table.palette-table th {
+      background: var(--verde-eucalipto);
+      color: var(--branco-puro);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.95rem 1rem;
+    }
+
+    table.palette-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--borda-suave);
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    .swatch-chip {
+      width: 38px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      display: inline-block;
+    }
+
+    .hex-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--areia-celulose);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      color: var(--verde-eucalipto);
+    }
+
+    .guidelines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .guideline-card {
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      border-radius: 14px;
+      padding: 1.35rem;
+    }
+
+    .guideline-card h4 {
+      font-size: 1rem;
+      color: var(--verde-eucalipto);
+      margin-bottom: 0.45rem;
+    }
+
+    .guideline-card p {
+      font-size: 0.89rem;
+      color: var(--terra-cerrado);
+    }
+
+    /* NÍVEL 4.2 — Páginas Legais (LGPD e Termos de Uso) */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .legal-box {
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .legal-box h3 {
+      font-size: 1.12rem;
+      color: var(--verde-eucalipto);
+      margin-bottom: 0.55rem;
+    }
+
+    .legal-box p {
+      font-size: 0.9rem;
+      color: var(--terra-cerrado);
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--terra-cerrado);
+      color: #EAE4DF;
+      padding: 2.5rem 0 1.75rem;
+      border-top: 4px solid var(--ambar-maquinario);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.88rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--ambar-glow);
+    }
+
+    .footer-copy {
+      padding-top: 1.1rem;
+      font-size: 0.8rem;
+      color: #C7BEB7;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* Modal de Orçamento / Proposta Operacional */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 44, 32, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1200;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--branco-puro);
+      color: var(--terra-cerrado);
+      width: min(560px, 100%);
+      border-radius: 20px;
+      padding: 1.85rem;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+      border-top: 6px solid var(--ambar-maquinario);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .modal-head h3 {
+      font-size: 1.3rem;
+      color: var(--verde-eucalipto);
+    }
+
+    .close-btn {
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      color: var(--terra-cerrado);
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--verde-eucalipto);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--borda-suave);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--terra-cerrado);
+      background: var(--areia-celulose);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--verde-broto);
+      background: var(--branco-puro);
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: rgba(64, 145, 108, 0.14);
+      border: 1px solid var(--verde-broto);
+      color: var(--verde-eucalipto);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Responsividade */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .mv-grid,
+      .service-meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav.desktop-nav,
+      .nav-actions {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      nav.desktop-nav.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--branco-puro);
+        padding: 1.25rem 5%;
+        border-bottom: 2px solid var(--ambar-maquinario);
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
+        gap: 0.9rem;
+      }
+    }
+  
+    /* Barra de Menu Destacada (04 Botões + Submenu Fixável) */
+    header.site-header {
+      background: linear-gradient(90deg, #112C20 0%, #1B4332 100%) !important;
+      border-bottom: 3px solid var(--ambar-maquinario) !important;
+      box-shadow: 0 8px 28px rgba(17, 44, 32, 0.28) !important;
+    }
+
+    header.site-header .logo-name {
+      color: var(--branco-puro) !important;
+    }
+
+    header.site-header .logo-sub {
+      color: #CFE0D6 !important;
+    }
+
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem !important;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.45rem 0.65rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    nav.desktop-nav > a,
+    .nav-dropdown > .nav-btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--branco-puro) !important;
+      background: transparent;
+      border: 1.5px solid transparent;
+      padding: 0.55rem 1rem !important;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: all 0.22s ease;
+      position: relative;
+    }
+
+    nav.desktop-nav > a::after {
+      display: none !important;
+    }
+
+    nav.desktop-nav > a:hover,
+    nav.desktop-nav > a.active,
+    .nav-dropdown:hover > .nav-btn-main,
+    .nav-dropdown.pinned > .nav-btn-main,
+    .nav-dropdown > .nav-btn-main.active {
+      background: linear-gradient(135deg, var(--ambar-maquinario) 0%, var(--ambar-vibrante) 100%) !important;
+      color: var(--branco-puro) !important;
+      border-color: #FFD166 !important;
+      box-shadow: 0 6px 18px rgba(224, 122, 22, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .nav-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .nav-caret {
+      font-size: 0.72rem;
+      transition: transform 0.22s ease;
+    }
+
+    .nav-dropdown:hover .nav-caret,
+    .nav-dropdown.pinned .nav-caret {
+      transform: rotate(180deg);
+    }
+
+    .submenu-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 280px;
+      background: var(--branco-puro);
+      border: 1.5px solid var(--borda-suave);
+      border-top: 4px solid var(--ambar-maquinario);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(17, 44, 32, 0.24);
+      padding: 0.55rem;
+      z-index: 1100;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    /* Abre ao passar o mouse OU quando fixado no clique */
+    .nav-dropdown:hover .submenu-panel,
+    .nav-dropdown.pinned .submenu-panel {
+      display: flex;
+      animation: fadeDrop 0.2s ease;
+    }
+
+    /* Ponte invisível para evitar fechamento acidental ao mover o mouse até o submenu */
+    .nav-dropdown::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 12px;
+    }
+
+    @keyframes fadeDrop {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .submenu-header-tip {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cinza-aco);
+      padding: 0.35rem 0.75rem 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .submenu-pin-badge {
+      background: rgba(224, 122, 22, 0.14);
+      color: var(--ambar-maquinario);
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      display: none;
+    }
+
+    .nav-dropdown.pinned .submenu-pin-badge {
+      display: inline-block;
+    }
+
+    .submenu-panel a {
+      display: flex;
+      flex-direction: column;
+      padding: 0.65rem 0.85rem !important;
+      border-radius: 10px;
+      color: var(--verde-eucalipto) !important;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-left: 3px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .submenu-panel a span.sub-desc {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--cinza-aco);
+      margin-top: 2px;
+    }
+
+    .submenu-panel a:hover,
+    .submenu-panel a.active-sub {
+      background: rgba(64, 145, 108, 0.12) !important;
+      color: var(--verde-eucalipto-dark) !important;
+      border-left-color: var(--ambar-maquinario);
+      transform: translateX(3px);
+    }
+
+    .submenu-panel a:hover span.sub-desc {
+      color: var(--terra-cerrado);
+    }
+
+    /* Estilos específicos das páginas internas */
+    .subpage-hero {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(244, 140, 6, 0.24) 0%, transparent 42%),
+        linear-gradient(135deg, var(--verde-eucalipto-dark) 0%, var(--verde-eucalipto) 62%, #235842 100%);
+      color: var(--branco-puro);
+      padding: 3.4rem 0 3.6rem;
+      border-bottom: 4px solid var(--ambar-maquinario);
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: #CFE0D6;
+      margin-bottom: 1rem;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .breadcrumb a {
+      color: #FFD166;
+      font-weight: 700;
+    }
+
+    .detail-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .spec-table-wrap {
+      overflow-x: auto;
+      background: var(--branco-puro);
+      border-radius: var(--raio);
+      border: 1px solid var(--borda-suave);
+      box-shadow: var(--sombra-card);
+      margin: 1.5rem 0;
+    }
+
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      text-align: left;
+    }
+
+    table.spec-table th {
+      background: var(--verde-eucalipto);
+      color: var(--branco-puro);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.9rem 1rem;
+    }
+
+    table.spec-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--borda-suave);
+      font-size: 0.91rem;
+    }
+
+    .checklist-ul {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    .checklist-ul li {
+      padding-left: 1.5rem;
+      position: relative;
+      font-size: 0.93rem;
+    }
+
+    .checklist-ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--ambar-maquinario);
+      font-weight: 800;
+    }
+
+    .quick-nav-strip {
+      background: var(--branco-puro);
+      border-bottom: 1px solid var(--borda-suave);
+      padding: 0.75rem 0;
+      font-size: 0.84rem;
+    }
+
+    .quick-nav-strip .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .quick-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .quick-nav-links a {
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      background: var(--areia-celulose);
+      border: 1px solid var(--borda-suave);
+      font-weight: 600;
+      color: var(--verde-eucalipto);
+      transition: all 0.18s ease;
+    }
+
+    .quick-nav-links a:hover,
+    .quick-nav-links a.current {
+      background: var(--verde-eucalipto);
+      color: var(--branco-puro);
+      border-color: var(--verde-eucalipto);
+    }
+
+    @media (max-width: 980px) {
+      nav.desktop-nav.mobile-open {
+        background: #112C20 !important;
+      }
+      .submenu-panel {
+        position: static;
+        box-shadow: none;
+        margin-top: 0.45rem;
+      }
+    }
+</style>
+</head>
+<body>
+
+  <!-- Faixa Superior SSMA & Contato Rápido -->
+  <div class="top-ticker">
+    <div class="container top-ticker-inner">
+      <div class="ticker-badge">
+        <span class="dot" style="width:7px;height:7px;border-radius:50%;background:#FF9F1C;display:inline-block;"></span>
+        Unidade Suzano (Projeto Cerrado) • Ribas do Rio Pardo – MS
+      </div>
+      <div class="ticker-contact">
+        <span>Seg–Sex, 07h30 às 17h30</span>
+        <a href="tel:+556732380102">(67) 3238-0102</a>
+        <a href="mailto:comercial@bioverdeflorestal.com.br">comercial@bioverdeflorestal.com.br</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Institucional com Barra de Menu Destacada (04 Botões + Submenu Fixável) -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo-brand" aria-label="BioVerde Florestal - Início">
+        <div class="logo-mark">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo BioVerde">
+            <path d="M40 8C42.5 8 44.5 9.8 44.8 12.2L45.4 16.4C47.4 17.2 49.2 18.3 50.8 19.6L54.8 17.9C57 17 59.6 17.9 60.8 20L63.8 25.2C65 27.3 64.4 30 62.5 31.4L59.1 34C59.3 35 59.4 36 59.4 37C59.4 38 59.3 39 59.1 40L62.5 42.6C64.4 44 65 46.7 63.8 48.8L60.8 54C59.6 56.1 57 57 54.8 56.1L50.8 54.4C49.2 55.7 47.4 56.8 45.4 57.6L44.8 61.8C44.5 64.2 42.5 66 40 66H34V57.5L47.5 37L34 16.5V8H40Z" fill="#1B4332"/>
+            <path d="M12 14L24 26L12 38L18 38L30 26L18 14H12Z" fill="#E07A16"/>
+            <path d="M12 10C28 10 40 20 40 34C40 46 28 54 12 54V47C22 47 29 41 31 32C24 35 17 34 12 30V24C19 27 26 26 32 22C27 18 20 16 12 16V10Z" fill="#40916C"/>
+            <path d="M12 42L28 36V42L12 49V42Z" fill="#1B4332"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">BIOVERD<span style="display:inline-flex;flex-direction:column;align-items:center;">E<span class="accent-bar"></span></span></span>
+          <span class="logo-sub">Logística &amp; Manejo Florestal • Ribas do Rio Pardo - MS</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" id="desktopNav" aria-label="Menu Principal">
+        <div class="nav-dropdown" id="servicosDropdown">
+          <button type="button" class="nav-btn-main " id="btnServicos" aria-expanded="false" aria-haspopup="true" onclick="toggleServicesMenu(event)">
+            01 - Serviços <span class="nav-caret">▼</span>
+          </button>
+          <div class="submenu-panel" id="submenuServicos" role="menu">
+            <div class="submenu-header-tip">
+              <span>Frentes Operacionais</span>
+              <span class="submenu-pin-badge">Fixado</span>
+            </div>
+            <a href="servico-01.html" class="" role="menuitem">
+              Serviço 01
+              <span class="sub-desc">Silvicultura de Precisão no Cerrado</span>
+            </a>
+            <a href="servico-02.html" class="" role="menuitem">
+              Serviço 02
+              <span class="sub-desc">Manutenção de Estradas Florestais</span>
+            </a>
+            <a href="servico-03.html" class="" role="menuitem">
+              Serviço 03
+              <span class="sub-desc">Brigada Ambiental e Prevenção a Incêndios</span>
+            </a>
+            <a href="servico-04.html" class="" role="menuitem">
+              Serviço 04
+              <span class="sub-desc">Apoio Logístico de Pátio e Manutenção em Campo</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="sobre-nos.html" class="">02 - Sobre nós</a>
+        <a href="portifolio.html" class="">03 - Provas | Cases</a>
+        <a href="contato.html" class="">04 - Contato</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary" onclick="openQuoteModal()">Solicitar Orçamento</button>
+      </div>
+
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </header>
+
+  <!-- Barra de Acesso Rápido às Páginas do Portal -->
+  <div class="quick-nav-strip">
+    <div class="container">
+      <span style="font-weight:700;color:var(--verde-eucalipto);">Navegação Institucional Completa:</span>
+      <div class="quick-nav-links">
+        <a href="index.html">Início</a>
+        <a href="servico-01.html">Serviço 01</a>
+        <a href="servico-02.html">Serviço 02</a>
+        <a href="servico-03.html">Serviço 03</a>
+        <a href="servico-04.html">Serviço 04</a>
+        <a href="sobre-nos.html">Sobre Nós</a>
+        <a href="portifolio.html">Portfólio &amp; Cases</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="parceiros.html">Parceiros</a>
+        <a href="avaliacoes.html">Avaliações</a>
+        <a href="contato.html">Contato</a>
+      </div>
+    </div>
+  </div>
+
+<!-- NÍVEL 1 — HOME | BIOVERDE LOGÍSTICA & MANEJO FLORESTAL LTDA. -->
+  <section class="hero-section" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-kicker">
+          <span class="dot"></span>
+          NÍVEL 1 — HOME • BIOVERDE LOGÍSTICA &amp; MANEJO FLORESTAL LTDA.
+        </div>
+        <h1 class="hero-title">
+          BioVerde Florestal — <span class="highlight-ambar">Operações Florestais</span> e Logística no Cerrado
+        </h1>
+        <p class="hero-subtitle">
+          Silvicultura de Precisão, Manutenção de Estradas Florestais, Brigada Ambiental e Apoio de Pátio para a Unidade Suzano (Projeto Cerrado) em Ribas do Rio Pardo – MS
+        </p>
+        <p class="hero-desc">
+          <strong>O que fazemos e para quem atendemos:</strong> Somos uma operadora regional de médio porte sediada no Distrito Industrial de Ribas do Rio Pardo – MS (com base avançada às margens da BR-262), especializada em silvicultura mecanizada, conservação de vias florestais, prevenção a incêndios e apoio logístico para a unidade da Suzano (Projeto Cerrado) e fazendas próprias ou parceiras na região, com cerca de 140 colaboradores diretos e frota própria monitorada por telemetria.
+        </p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary" onclick="openQuoteModal()">
+            Solicitar Orçamento ou Proposta Operacional
+          </button>
+          <a href="#servicos" class="btn btn-outline-light">
+            Explorar Nível 2 (Pilares)
+          </a>
+          <a href="#profundidade" class="btn btn-outline-light">
+            Ir ao Nível 3 (Serviços)
+          </a>
+        </div>
+
+        <div class="quick-route-box">
+          <div class="quick-route-title">Direcionamento Rápido — Orçamento ou Área Certa</div>
+          <ul class="quick-route-list">
+            <li>
+              <strong>Solicitar Orçamento ou Proposta Operacional:</strong> fale com a Diretoria Comercial e de Operações em Ribas do Rio Pardo – MS (
+              <a href="mailto:comercial@bioverdeflorestal.com.br">comercial@bioverdeflorestal.com.br</a> |
+              <a href="tel:+556732380102">(67) 3238-0102</a>).
+            </li>
+            <li>
+              <strong>Ir para a Frente Certa:</strong> consulte o <a href="#servicos">Nível 2 (Pilares: Serviços, Sobre/Cases e Contato)</a> ou vá direto ao <a href="#profundidade">Nível 3</a> para detalhes de <a href="#profundidade" onclick="selectServiceTab('silvicultura')">Silvicultura de Precisão</a>, <a href="#profundidade" onclick="selectServiceTab('estradas')">Estradas Florestais</a>, <a href="#profundidade" onclick="selectServiceTab('brigada')">Brigada Ambiental</a> ou <a href="#profundidade" onclick="selectServiceTab('patio')">Apoio Logístico de Pátio</a>.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="hero-showcase">
+        <div class="brand-card-top">
+          <svg width="112" height="112" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Marca BioVerde Logística e Manejo Florestal">
+            <rect width="120" height="120" rx="22" fill="#F4F6F4" />
+            <path d="M68 18C72.5 18 76.2 21.3 76.8 25.7L77.9 33.4C81.6 34.9 85 37 88 39.5L95.4 36.3C99.5 34.6 104.3 36.3 106.5 40.2L112 49.8C114.2 53.7 113.1 58.6 109.6 61.2L103.3 66C103.7 67.9 103.9 69.7 103.9 71.5C103.9 73.3 103.7 75.1 103.3 77L109.6 81.8C113.1 84.4 114.2 89.3 112 93.2L106.5 102.8C104.3 106.7 99.5 108.4 95.4 106.7L88 103.5C85 106 81.6 108.1 77.9 109.6L76.8 117.3C76.2 121.7 72.5 125 68 125H57V102L82 64L57 26V18H68Z" fill="#1B4332" transform="translate(-4, -10) scale(0.95)" />
+            <path d="M22 28L44 50L22 72L33 72L55 50L33 28H22Z" fill="#E07A16" />
+            <path d="M22 20C52 20 74 38 74 64C74 86 52 100 22 100V87C41 87 54 76 58 60C45 65 32 63 22 56V45C35 50 48 48 59 41C50 34 37 30 22 30V20Z" fill="#40916C" />
+            <path d="M22 78L52 67V78L22 91V78Z" fill="#1B4332" />
+          </svg>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.35rem;color:#1B4332;margin-top:0.5rem;">
+            BIOVERD<span style="display:inline-flex;flex-direction:column;align-items:center;">E<span style="display:block;width:15px;height:4px;background:#E07A16;border-radius:99px;margin-top:1px;"></span></span>
+          </div>
+          <div style="font-size:0.78rem;font-weight:700;color:#6C757D;letter-spacing:0.05em;">LOGÍSTICA &amp; MANEJO FLORESTAL</div>
+          <div class="brand-card-legal">Distrito Industrial &amp; BR-262 • Ribas do Rio Pardo - MS</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <div class="kpi-num">~140</div>
+            <div class="kpi-label">Colaboradores diretos na operação regional</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-num ambar">100%</div>
+            <div class="kpi-label">Frota própria monitorada por telemetria</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-num">4 Frentes</div>
+            <div class="kpi-label">Silvicultura, Vias, Brigada e Pátio/Campo</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-num ambar">SSMA</div>
+            <div class="kpi-label">Alinhado à Suzano • Óleos biodegradáveis</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- NÍVEL 2.1 — Intenção de Compra: Serviços (Visão Geral) -->
+  <section class="page-section" id="servicos">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Nível 2 — Pilares Principais • 2.1 Intenção de Compra</div>
+        <h2 class="section-title">Serviços — Quatro Frentes Integradas</h2>
+        <p class="section-lead">
+          Quatro frentes integradas para sustentar o ciclo florestal e o escoamento de madeira na região da Suzano:
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <div>
+            <div class="pillar-icon">🌱</div>
+            <h3>Silvicultura de Precisão</h3>
+            <p>
+              Preparo de solo, plantio mecanizado de eucalipto, adubação de cobertura e controle integrado de formigas cortadeiras e plantas daninhas.
+            </p>
+          </div>
+          <a href="servico-01.html" class="pillar-link">Acessar Página Completa — Serviço 01 →</a>
+        </article>
+
+        <article class="pillar-card">
+          <div>
+            <div class="pillar-icon">🚛</div>
+            <h3>Manutenção de Estradas Florestais</h3>
+            <p>
+              Cascalhamento, patrolamento e drenagem das vias internas para tráfego contínuo de caminhões tritrens e hexatrens, inclusive na chuva.
+            </p>
+          </div>
+          <a href="servico-02.html" class="pillar-link">Acessar Página Completa — Serviço 02 →</a>
+        </article>
+
+        <article class="pillar-card">
+          <div>
+            <div class="pillar-icon">🚒</div>
+            <h3>Brigada Ambiental e Prevenção a Incêndios</h3>
+            <p>
+              Monitoramento de aceiros, rondas preventivas na estiagem e caminhões-pipa prontos para resposta rápida em APPs e talhões.
+            </p>
+          </div>
+          <a href="servico-03.html" class="pillar-link">Acessar Página Completa — Serviço 03 →</a>
+        </article>
+
+        <article class="pillar-card">
+          <div>
+            <div class="pillar-icon">🛠️</div>
+            <h3>Apoio Logístico de Pátio e Campo</h3>
+            <p>
+              Movimentação interna de toras, limpeza industrial de áreas de descarga e caminhões-oficina para manutenção preventiva e emergencial.
+            </p>
+          </div>
+          <a href="servico-04.html" class="pillar-link">Acessar Página Completa — Serviço 04 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÍVEL 2.2 — Confiança: Sobre (Missão, Visão, Valores, SSMA e Identidade) -->
+  <section class="page-section alt-bg" id="sobre">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Nível 2 • 2.2 Confiança — Sobre</div>
+        <h2 class="section-title">Missão, Visão, Valores, SSMA e Identidade</h2>
+        <p class="section-lead">
+          A <strong>BioVerde Logística &amp; Manejo Florestal Ltda.</strong> (nome fantasia: <strong>BioVerde Florestal</strong>) opera sob protocolos rigorosos de SSMA alinhados à Suzano, telemetria em 100% da frota, uso de óleos hidráulicos biodegradáveis e contratação/capacitação local em Ribas do Rio Pardo (em parceria com instituições técnicas como o SENAI).
+        </p>
+      </div>
+
+      <div class="mv-grid">
+        <div class="mv-card missao">
+          <div class="mv-label">Missão</div>
+          <blockquote>
+            “Entregar soluções integradas de silvicultura de precisão, manutenção de estradas florestais e apoio operacional com segurança inegociável, eficiência logística e respeito ambiental no Cerrado sul-mato-grossense, contribuindo de forma sustentável e confiável para as operações da Suzano em Ribas do Rio Pardo e valorizando o desenvolvimento local.”
+          </blockquote>
+        </div>
+
+        <div class="mv-card visao">
+          <div class="mv-label">Visão (Até 2030)</div>
+          <blockquote>
+            “Ser reconhecida até 2030 como a principal referência regional em engenharia operacional, silvicultura mecanizada e logística florestal no Mato Grosso do Sul, destacando-se pela excelência em Saúde, Segurança e Meio Ambiente (SSMA), inovação tecnológica aplicada ao campo e parceria estratégica de longo prazo com o setor de celulose.”
+          </blockquote>
+        </div>
+      </div>
+
+      <div class="about-ssma-banner">
+        <div>
+          <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#FFD166;">
+            Governança Operacional • Cerrado Sul-Mato-Grossense
+          </div>
+          <div style="font-size:1.15rem;font-weight:700;margin-top:0.2rem;">
+            Protocolos SSMA alinhados à Suzano • Telemetria 100% na frota • Óleos hidráulicos biodegradáveis • Parcerias técnicas (SENAI)
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="openQuoteModal('Apoio Operacional / SSMA')">
+          Falar com a Operação
+        </button>
+      </div>
+
+      <h3 style="font-size:1.25rem;color:var(--verde-eucalipto);margin-bottom:1rem;">Valores Corporativos</h3>
+      <div class="values-grid">
+        <div class="value-box">
+          <div class="value-title">Segurança Inegociável (Meta Zero Acidente)</div>
+          <p class="value-desc">Preservação da vida acima de qualquer meta, com planejamento técnico e prevenção ativa.</p>
+        </div>
+        <div class="value-box">
+          <div class="value-title">Respeito Ambiental e Sustentabilidade</div>
+          <p class="value-desc">Responsabilidade no bioma Cerrado, uso de óleos biodegradáveis e proteção de solo, nascentes e APPs.</p>
+        </div>
+        <div class="value-box">
+          <div class="value-title">Excelência e Confiabilidade Operacional</div>
+          <p class="value-desc">Frota moderna, manutenção preventiva disciplinada e vias em condições contínuas de tráfego.</p>
+        </div>
+        <div class="value-box">
+          <div class="value-title">Valorização das Pessoas e Desenvolvimento Local</div>
+          <p class="value-desc">Capacitação técnica e emprego para moradores de Ribas do Rio Pardo e região.</p>
+        </div>
+        <div class="value-box">
+          <div class="value-title">Ética, Transparência e Conformidade</div>
+          <p class="value-desc">Integridade comercial e aderência total às diretrizes de governança e SSMA da Suzano.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÍVEL 2.3 — Confiança: Cases Operacionais de Referência -->
+  <section class="page-section" id="cases">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag ambar-tag">Nível 2 • 2.3 Confiança — Cases Operacionais</div>
+        <h2 class="section-title">Cases Operacionais de Referência</h2>
+        <p class="section-lead">
+          Cenários operacionais estruturados para o perfil de atendimento da BioVerde Florestal na região de Ribas do Rio Pardo – MS.
+        </p>
+      </div>
+
+      <div class="cases-note">
+        <strong>Nota:</strong> Os cenários a seguir representam casos operacionais modelo estruturados para o perfil de atendimento da BioVerde Florestal na região de Ribas do Rio Pardo – MS (dados ilustrativos de referência).
+      </div>
+
+      <div class="cases-grid">
+        <article class="case-card">
+          <span class="case-tag">Caso Modelo A</span>
+          <h3>Escoamento em Período Chuvoso (BR-262 / Fazendas)</h3>
+          <p>
+            Patrolamento preventivo, cascalhamento de pontos críticos e limpeza de caixas de drenagem em rotas internas, reduzindo paradas de composições tritrens e hexatrens durante chuvas intensas.
+          </p>
+        </article>
+
+        <article class="case-card">
+          <span class="case-tag">Caso Modelo B</span>
+          <h3>Prontidão de Brigada na Estiagem</h3>
+          <p>
+            Rondas programadas em aceiros e manutenção preventiva de caminhões-pipa posicionados em bases estratégicas, garantindo resposta ágil em áreas próximas a talhões e APPs.
+          </p>
+        </article>
+
+        <article class="case-card">
+          <span class="case-tag">Caso Modelo C</span>
+          <h3>Disponibilidade de Frota via Oficina Móvel</h3>
+          <p>
+            Atendimento preventivo e corretivo em campo com caminhões-oficina e telemetria 100% embarcada, reduzindo tempo de máquina parada e reforçando o controle de fadiga e velocidade.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÍVEL 3 — Páginas de Profundidade por Serviço -->
+  <section class="page-section alt-bg" id="profundidade">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Nível 3 — Páginas de Profundidade por Serviço</div>
+        <h2 class="section-title">Escopo Técnico, Dúvidas Frequentes, Prazos e CTA</h2>
+        <p class="section-lead">
+          Cada frente de serviço estruturada abaixo reúne escopo detalhado, dúvidas frequentes, prazos de referência e chamada para ação (CTA) para evitar páginas genéricas e orientar especificações técnicas.
+        </p>
+      </div>
+
+      <div class="service-tabs" role="tablist" aria-label="Frentes de serviço da BioVerde Florestal">
+        <button type="button" class="tab-btn active" id="tab-silvicultura" onclick="selectServiceTab('silvicultura')">
+          3.1 Silvicultura de Precisão
+        </button>
+        <button type="button" class="tab-btn" id="tab-estradas" onclick="selectServiceTab('estradas')">
+          3.2 Manutenção de Estradas Florestais
+        </button>
+        <button type="button" class="tab-btn" id="tab-brigada" onclick="selectServiceTab('brigada')">
+          3.3 Brigada Ambiental e Prevenção a Incêndios
+        </button>
+        <button type="button" class="tab-btn" id="tab-patio" onclick="selectServiceTab('patio')">
+          3.4 Apoio Logístico de Pátio e Manutenção em Campo
+        </button>
+      </div>
+
+      <!-- 3.1 -->
+      <div class="service-panel active" id="panel-silvicultura">
+        <div class="service-panel-header">
+          <h3>3.1 Silvicultura de Precisão</h3>
+          <span class="sla-pill">Mobilização inicial: 10 a 20 dias úteis</span>
+        </div>
+        <div class="service-meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">Escopo</div>
+            <p>Preparo mecanizado de solo, plantio de mudas de eucalipto, adubação de cobertura e controle integrado de formigas cortadeiras e plantas daninhas em fazendas próprias e parceiras da Suzano no raio de Ribas do Rio Pardo – MS.</p>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Dúvida Frequente</div>
+            <p><strong>Como ocorre o controle ambiental durante as aplicações e o preparo?</strong> Com planejamento técnico de talhões, respeito às faixas de proteção e uso de óleos biodegradáveis nas máquinas.</p>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Prazos de Referência</div>
+            <p>Mobilização inicial típica de 10 a 20 dias úteis após assinatura e liberação de áreas/SSMA; cronograma por talhão conforme janela climática.</p>
+          </div>
+        </div>
+        <div class="service-cta-box">
+          <div class="service-cta-text">
+            <strong>CTA:</strong> Solicitar proposta de Silvicultura de Precisão — informe área estimada (ha), cronograma e requisitos de SSMA para <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:800;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a>.
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openQuoteModal('3.1 Silvicultura de Precisão')">
+            Solicitar Proposta (3.1)
+          </button>
+        </div>
+      </div>
+
+      <!-- 3.2 -->
+      <div class="service-panel" id="panel-estradas">
+        <div class="service-panel-header">
+          <h3>3.2 Manutenção de Estradas Florestais</h3>
+          <span class="sla-pill">Vistoria em até 3 dias úteis • Início em 5 a 15 dias úteis</span>
+        </div>
+        <div class="service-meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">Escopo</div>
+            <p>Cascalhamento, patrolamento, conformação geométrica, limpeza de valetas e drenagem de estradas vicinais e vias internas de fazendas para garantir fluxo contínuo de caminhões tritrens e hexatrens até a unidade, inclusive no período chuvoso.</p>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Dúvida Frequente</div>
+            <p><strong>Vocês atendem trechos críticos com atoleiros ou erosão na chuva?</strong> Sim, priorizando pontos de drenagem, cascalhamento e patrolamento conforme criticidade logística.</p>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Prazos de Referência</div>
+            <p>Vistoria técnica em até 3 dias úteis; início de frentes programadas em 5 a 15 dias úteis; atendimento emergencial conforme SLA contratual.</p>
+          </div>
+        </div>
+        <div class="service-cta-box">
+          <div class="service-cta-text">
+            <strong>CTA:</strong> Solicitar diagnóstico de malha viária — envie extensão das vias, pontos críticos e fluxo de tritrens/hexatrens para <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:800;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a>.
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openQuoteModal('3.2 Manutenção de Estradas Florestais')">
+            Solicitar Diagnóstico (3.2)
+          </button>
+        </div>
+      </div>
+
+      <!-- 3.3 -->
+      <div class="service-panel" id="panel-brigada">
+        <div class="service-panel-header">
+          <h3>3.3 Brigada Ambiental e Prevenção a Incêndios</h3>
+          <span class="sla-pill">Estruturação e posicionamento: 7 a 15 dias úteis</span>
+        </div>
+        <div class="service-meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">Escopo</div>
+            <p>Monitoramento de aceiros, rondas preventivas em períodos de estiagem e prontidão com caminhões-pipa para resposta rápida na proteção de talhões produtivos, divisas e Áreas de Preservação Permanente (APPs).</p>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Dúvida Frequente</div>
+            <p><strong>A operação funciona apenas na seca?</strong> O monitoramento de aceiros e a prontidão preventiva são planejados ao longo do ano, com intensificação nas janelas de maior risco de incêndio.</p>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Prazos de Referência</div>
+            <p>Estruturação de ronda e posicionamento de caminhões-pipa em 7 a 15 dias úteis após validação de rotas, pontos de água e protocolos de emergência.</p>
+          </div>
+        </div>
+        <div class="service-cta-box">
+          <div class="service-cta-text">
+            <strong>CTA:</strong> Agendar avaliação preventiva e de brigada — informe talhões, APPs e janelas sazonais para <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:800;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a>.
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openQuoteModal('3.3 Brigada Ambiental e Prevenção a Incêndios')">
+            Agendar Avaliação (3.3)
+          </button>
+        </div>
+      </div>
+
+      <!-- 3.4 -->
+      <div class="service-panel" id="panel-patio">
+        <div class="service-panel-header">
+          <h3>3.4 Apoio Logístico de Pátio e Manutenção em Campo</h3>
+          <span class="sla-pill">Mobilização em 5 a 15 dias úteis • SLA acordado</span>
+        </div>
+        <div class="service-meta-grid">
+          <div class="meta-box">
+            <div class="meta-label">Escopo</div>
+            <p>Movimentação interna de toras, limpeza industrial de áreas de descarga e suporte de manutenção mecânica preventiva e emergencial em campo por meio de caminhões-oficina e telemetria embarcada.</p>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Dúvida Frequente</div>
+            <p><strong>Como funciona o suporte mecânico fora da base?</strong> Equipes móveis e caminhões-oficina realizam intervenções preventivas programadas e suportes emergenciais conforme o escopo acordado.</p>
+          </div>
+          <div class="meta-box">
+            <div class="meta-label">Prazos de Referência</div>
+            <p>Mobilização de equipe e caminhão-oficina em 5 a 15 dias úteis; tempo de resposta de campo definido em acordo de nível de serviço (SLA).</p>
+          </div>
+        </div>
+        <div class="service-cta-box">
+          <div class="service-cta-text">
+            <strong>CTA:</strong> Solicitar dimensionamento de apoio de pátio e oficina — envie volume/fluxo operacional e exigências de frota para <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:800;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a>.
+          </div>
+          <button type="button" class="btn btn-primary" onclick="openQuoteModal('3.4 Apoio Logístico de Pátio e Manutenção em Campo')">
+            Solicitar Dimensionamento (3.4)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÍVEL 2.4 — Ação Imediata: Contato e Base Operacional -->
+  <section class="page-section" id="contato">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag ambar-tag">Nível 2 • 2.4 Ação Imediata</div>
+        <h2 class="section-title">Contato e Base Operacional</h2>
+        <p class="section-lead">
+          Canais diretos de atendimento comercial, operacional, SSMA, suprimentos e RH local em Ribas do Rio Pardo – MS.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-label">Sede Operacional</div>
+          <div class="contact-value">Distrito Industrial de Ribas do Rio Pardo – MS (CEP 79180-000)</div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-label">Base Avançada</div>
+          <div class="contact-value">Apoio operacional às margens da rodovia BR-262 — Ribas do Rio Pardo / MS</div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-label">Atendimento Comercial e Contratos</div>
+          <div class="contact-value">
+            <a href="mailto:comercial@bioverdeflorestal.com.br">comercial@bioverdeflorestal.com.br</a><br />
+            <a href="tel:+556732380102">(67) 3238-0102</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-label">SSMA, Suprimentos e RH Local</div>
+          <div class="contact-value">
+            <a href="mailto:ssma@bioverdeflorestal.com.br">ssma@bioverdeflorestal.com.br</a><br />
+            <a href="mailto:rh@bioverdeflorestal.com.br">rh@bioverdeflorestal.com.br</a>
+          </div>
+        </div>
+
+        <div class="contact-card" style="grid-column: span 2;">
+          <div class="contact-label">Horário de Atendimento Administrativo</div>
+          <div class="contact-value">
+            Segunda a sexta-feira, das 07h30 às 17h30 (suporte operacional de campo conforme escala/contrato)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 5 — Identidade Visual e Paleta de Cores Institucional -->
+  <section class="page-section alt-bg" id="identidade-visual">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Seção 5 • Identidade Visual e Paleta de Cores Institucional</div>
+        <h2 class="section-title">Paleta Oficial e Diretrizes de Aplicação Prática</h2>
+        <p class="section-lead">
+          Paleta oficial da BioVerde Florestal, equilibrando tons florestais e terrosos com o destaque âmbar para uniformes, frota, sinalização e documentos técnicos.
+        </p>
+      </div>
+
+      <div class="palette-table-wrap">
+        <table class="palette-table">
+          <thead>
+            <tr>
+              <th>Amostra</th>
+              <th>Nome da Cor</th>
+              <th>HEX</th>
+              <th>RGB</th>
+              <th>Aplicação e Significado na Marca</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="swatch-chip" style="background:#1B4332;"></span></td>
+              <td><strong>Verde Eucalipto Profundo</strong></td>
+              <td><span class="hex-code">#1B4332</span></td>
+              <td>27, 67, 50</td>
+              <td>Cor Primária. Solidez, sustentabilidade e respeito ambiental (logotipos, uniformes principais e cabeçalhos).</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-chip" style="background:#40916C;"></span></td>
+              <td><strong>Verde Broto / Cerrado</strong></td>
+              <td><span class="hex-code">#40916C</span></td>
+              <td>64, 145, 108</td>
+              <td>Cor Secundária. Renovação, plantio de precisão e vitalidade (apoio gráfico, ícones e destaques).</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-chip" style="background:#E07A16;"></span></td>
+              <td><strong>Âmbar Maquinário</strong></td>
+              <td><span class="hex-code">#E07A16</span></td>
+              <td>224, 122, 22</td>
+              <td>Cor de Destaque (Acento). Máquinas pesadas, EPIs e segurança (botões, frota e sinalizações).</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-chip" style="background:#3D312A;"></span></td>
+              <td><strong>Terra do Cerrado</strong></td>
+              <td><span class="hex-code">#3D312A</span></td>
+              <td>61, 49, 42</td>
+              <td>Neutro Escuro. Textos longos e rodapés com aspecto orgânico ligado ao solo e à madeira.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-chip" style="background:#F4F6F4;"></span></td>
+              <td><strong>Areia Clara / Celulose</strong></td>
+              <td><span class="hex-code">#F4F6F4</span></td>
+              <td>244, 246, 244</td>
+              <td>Fundo Claro. Conforto visual em documentos e slides; menor absorção térmica na frota.</td>
+            </tr>
+            <tr>
+              <td><span class="swatch-chip" style="background:#6C757D;"></span></td>
+              <td><strong>Cinza Aço Industrial</strong></td>
+              <td><span class="hex-code">#6C757D</span></td>
+              <td>108, 117, 125</td>
+              <td>Neutro Médio. Engenharia e manutenção mecânica (bordas, tabelas, gráficos e textos secundários).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="guidelines-grid">
+        <div class="guideline-card">
+          <h4>Frota de Veículos e Caminhões-Oficina</h4>
+          <p>Base branca ou Areia Clara (#F4F6F4) para menor absorção térmica no MS, faixas laterais em Verde Eucalipto (#1B4332) e detalhes refletivos em Âmbar Maquinário (#E07A16).</p>
+        </div>
+        <div class="guideline-card">
+          <h4>Uniformes Operacionais</h4>
+          <p>Camisas em Cinza Aço (#6C757D) ou Verde Broto (#40916C) — que disfarçam a poeira vermelha — com faixas refletivas âmbar e logotipo bordado.</p>
+        </div>
+        <div class="guideline-card">
+          <h4>Documentação Técnica e Comercial</h4>
+          <p>Fundo claro limpo, títulos em Verde Eucalipto (#1B4332), textos em Terra do Cerrado (#3D312A) e indicadores em Verde Broto (#40916C) e Âmbar (#E07A16).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÍVEL 4.1 — Conteúdo / Blog -->
+  <section class="page-section" id="blog">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Apoio (Fora do Topo) • 4.1 Conteúdo / Blog</div>
+        <h2 class="section-title">Pautas Técnicas com Links Internos</h2>
+        <p class="section-lead">
+          Artigos e orientações técnicas conectadas às frentes de serviço e governança da BioVerde Florestal.
+        </p>
+      </div>
+
+      <div class="blog-grid">
+        <article class="blog-card">
+          <div>
+            <h3>Como manter estradas florestais trafegáveis na chuva para tritrens e hexatrens</h3>
+            <p>Drenagem, cascalhamento e patrolamento preventivo.</p>
+          </div>
+          <a href="#profundidade" class="blog-ref" onclick="selectServiceTab('estradas')">
+            Link interno: Seção 3.2 (Manutenção de Estradas Florestais) →
+          </a>
+        </article>
+
+        <article class="blog-card">
+          <div>
+            <h3>Boas práticas de SSMA e telemetria em frotas florestais no Cerrado</h3>
+            <p>Controle de fadiga, velocidade e prevenção de acidentes.</p>
+          </div>
+          <a href="#sobre" class="blog-ref">
+            Link interno: Seção 2.2 (Sobre / SSMA) e Seção 3.4 →
+          </a>
+        </article>
+
+        <article class="blog-card">
+          <div>
+            <h3>Prevenção a incêndios florestais e proteção de APPs na estiagem em Ribas do Rio Pardo</h3>
+            <p>Aceiros, rondas e caminhões-pipa.</p>
+          </div>
+          <a href="#profundidade" class="blog-ref" onclick="selectServiceTab('brigada')">
+            Link interno: Seção 3.3 (Brigada Ambiental e Prevenção a Incêndios) →
+          </a>
+        </article>
+
+        <article class="blog-card">
+          <div>
+            <h3>Silvicultura de precisão e óleos biodegradáveis na proteção de solo e nascentes</h3>
+            <p>Sustentabilidade operacional e plantio mecanizado.</p>
+          </div>
+          <a href="#profundidade" class="blog-ref" onclick="selectServiceTab('silvicultura')">
+            Link interno: Seção 3.1 (Silvicultura de Precisão) →
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÍVEL 4.2 — Páginas Legais (Minutas Resumidas — Privacidade e Termos) -->
+  <section class="page-section alt-bg" id="legal">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Apoio (Fora do Topo) • 4.2 Páginas Legais</div>
+        <h2 class="section-title">Política de Privacidade (LGPD) e Termos de Uso</h2>
+      </div>
+
+      <div class="legal-grid">
+        <div class="legal-box">
+          <h3>Política de Privacidade (LGPD)</h3>
+          <p>
+            A BioVerde Logística &amp; Manejo Florestal Ltda. trata dados de contato, candidaturas e registros operacionais/telemetria estritamente para atendimento comercial, execução de serviços, segurança do trabalho e cumprimento legal, nos termos da Lei nº 13.709/2018 (LGPD). Solicitações e dúvidas podem ser encaminhadas a <a href="mailto:comercial@bioverdeflorestal.com.br" style="color:#1B4332;font-weight:700;text-decoration:underline;">comercial@bioverdeflorestal.com.br</a>.
+          </p>
+        </div>
+
+        <div class="legal-box">
+          <h3>Termos de Uso</h3>
+          <p>
+            As informações institucionais, descritivos técnicos e condições comerciais apresentados neste material têm caráter informativo e de apresentação de serviços, sujeitos a validação técnica, disponibilidade operacional e formalização contratual específica.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong style="color:#FFFFFF;font-size:1rem;">BioVerde Logística &amp; Manejo Florestal Ltda. (BioVerde Florestal)</strong><br />
+          <span>Distrito Industrial &amp; Base BR-262 — Ribas do Rio Pardo – MS (CEP 79180-000)</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Início</a>
+          <a href="servico-01.html">Serviço 01</a>
+          <a href="servico-02.html">Serviço 02</a>
+          <a href="servico-03.html">Serviço 03</a>
+          <a href="servico-04.html">Serviço 04</a>
+          <a href="sobre-nos.html">Sobre Nós</a>
+          <a href="portifolio.html">Provas | Cases</a>
+          <a href="clientes.html">Clientes</a>
+          <a href="parceiros.html">Parceiros</a>
+          <a href="avaliacoes.html">Avaliações</a>
+          <a href="contato.html">Contato</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <span>comercial@bioverdeflorestal.com.br • ssma@bioverdeflorestal.com.br • rh@bioverdeflorestal.com.br • (67) 3238-0102</span>
+        <span>Atendimento administrativo: Seg a Sex, 07h30 às 17h30</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Solicitação de Orçamento / Proposta Operacional -->
+  <div class="modal-backdrop" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Solicitar Orçamento ou Proposta Operacional</h3>
+        <button type="button" class="close-btn" aria-label="Fechar janela" onclick="closeQuoteModal()">✕</button>
+      </div>
+      <p style="font-size:0.88rem;color:#6C757D;margin-bottom:1.1rem;">
+        Diretoria Comercial e de Operações — Ribas do Rio Pardo – MS (<strong>comercial@bioverdeflorestal.com.br</strong> | <strong>(67) 3238-0102</strong>).
+      </p>
+
+      <form id="quoteForm" onsubmit="handleQuoteSubmit(event)">
+        <div class="form-group">
+          <label for="frenteSelect">Frente Operacional / Serviço</label>
+          <select id="frenteSelect" name="frente">
+            <option value="Serviço 01 - Silvicultura de Precisão">Serviço 01 - Silvicultura de Precisão</option>
+            <option value="Serviço 02 - Manutenção de Estradas Florestais">Serviço 02 - Manutenção de Estradas Florestais</option>
+            <option value="Serviço 03 - Brigada Ambiental e Prevenção a Incêndios">Serviço 03 - Brigada Ambiental e Prevenção a Incêndios</option>
+            <option value="Serviço 04 - Apoio Logístico de Pátio e Manutenção em Campo">Serviço 04 - Apoio Logístico de Pátio e Manutenção em Campo</option>
+            <option value="Apoio Operacional / SSMA">Apoio Operacional / SSMA</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="empresaInput">Empresa / Fazenda / Unidade</label>
+          <input type="text" id="empresaInput" name="empresa" placeholder="Ex.: Unidade Suzano (Projeto Cerrado) ou Fazenda..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="contatoInput">Nome e E-mail ou Telefone</label>
+          <input type="text" id="contatoInput" name="contato" placeholder="Seu nome, e-mail ou (67) ..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="escopoInput">Especificações (área em ha, extensão de vias, tritrens/hexatrens, APPs, SSMA ou prazo)</label>
+          <textarea id="escopoInput" name="escopo" rows="3" placeholder="Descreva os requisitos técnicos, cronograma ou janela sazonal..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          Preparar Envio para comercial@bioverdeflorestal.com.br
+        </button>
+
+        <div class="form-status" id="quoteStatus"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      const nav = document.getElementById('desktopNav');
+      nav.classList.toggle('mobile-open');
+    }
+
+    // Fixa o submenu ao clicar em "01 - Serviços" e mantém aberto ao passar o mouse
+    function toggleServicesMenu(event) {
+      event.stopPropagation();
+      const dropdown = document.getElementById('servicosDropdown');
+      const btn = document.getElementById('btnServicos');
+      const isPinned = dropdown.classList.toggle('pinned');
+      btn.setAttribute('aria-expanded', isPinned ? 'true' : 'false');
+    }
+
+    // Fecha o submenu fixado apenas se o usuário clicar fora do dropdown
+    document.addEventListener('click', function (event) {
+      const dropdown = document.getElementById('servicosDropdown');
+      const btn = document.getElementById('btnServicos');
+      if (dropdown && !dropdown.contains(event.target)) {
+        dropdown.classList.remove('pinned');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function selectServiceTab(key) {
+      const keys = ['silvicultura', 'estradas', 'brigada', 'patio'];
+      keys.forEach((k) => {
+        const btn = document.getElementById('tab-' + k);
+        const panel = document.getElementById('panel-' + k);
+        if (btn) btn.classList.toggle('active', k === key);
+        if (panel) panel.classList.toggle('active', k === key);
+      });
+    }
+
+    function openQuoteModal(presetService) {
+      const modal = document.getElementById('quoteModal');
+      const select = document.getElementById('frenteSelect');
+      const status = document.getElementById('quoteStatus');
+      status.style.display = 'none';
+      if (presetService) {
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === presetService) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      modal.classList.add('open');
+    }
+
+    function closeQuoteModal() {
+      document.getElementById('quoteModal').classList.remove('open');
+    }
+
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      const frente = document.getElementById('frenteSelect').value;
+      const empresa = document.getElementById('empresaInput').value.trim();
+      const contato = document.getElementById('contatoInput').value.trim();
+      const escopo = document.getElementById('escopoInput').value.trim();
+      const status = document.getElementById('quoteStatus');
+
+      const subject = encodeURIComponent(`Proposta Operacional [${frente}] - ${empresa}`);
+      const body = encodeURIComponent(
+        `Frente: ${frente}\nEmpresa/Fazenda: ${empresa}\nContato: ${contato}\n\nEspecificações:\n${escopo}`
+      );
+
+      status.style.display = 'block';
+      status.innerHTML =
+        `Solicitação estruturada para <strong>${empresa}</strong> (${frente}). ` +
+        `Você pode enviar diretamente por e-mail clicando <a href="mailto:comercial@bioverdeflorestal.com.br?subject=${subject}&body=${body}" style="text-decoration:underline;font-weight:800;">aqui</a> ou ligar para <strong>(67) 3238-0102</strong>.`;
+    }
+
+    document.getElementById('quoteModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeQuoteModal();
+      }
+    });
+  </script>
+
+</body>
+</html>
